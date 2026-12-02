@@ -75,7 +75,7 @@ main{margin-left:var(--side);min-height:100vh}
 .pad{padding-left:clamp(16px,3vw,40px);padding-right:clamp(16px,3vw,40px)}
 
 /* ---------- hero ---------- */
-.hero{position:relative;height:clamp(420px,62vh,620px);overflow:hidden;background:var(--bg2)}
+.hero{position:relative;touch-action:pan-y;height:clamp(420px,62vh,620px);overflow:hidden;background:var(--bg2)}
 .slide{position:absolute;inset:0;opacity:0;transition:opacity .9s ease;pointer-events:none}
 .slide.on{opacity:1;pointer-events:auto}
 .slide>img.bd{position:absolute;right:0;top:0;width:78%;height:100%;object-fit:cover;object-position:center 25%}
@@ -503,7 +503,7 @@ function errMsg(e){
 }
 let active=0;const waiting=[];
 function queue(fn){return new Promise((res,rej)=>{waiting.push({fn,res,rej});pump()})}
-function pump(){while(active<6&&waiting.length){const j=waiting.shift();active++;j.fn().then(j.res,j.rej).finally(()=>{active--;pump()})}}
+function pump(){while(active<10&&waiting.length){const j=waiting.shift();active++;j.fn().then(j.res,j.rej).finally(()=>{active--;pump()})}}
 
 /* ================= katalog ================= */
 const PV={list:[],byId:new Map()};
@@ -531,6 +531,22 @@ function getProv(type,id){
   return provCache.get(k);
 }
 const availMine=r=>!!r&&S.mon.some(m=>(r[m]||[]).some(mine));
+/* czy tytuł naprawdę jest w wybranych serwisach i formach dostępu (sprawdzane na danych JustWatch, nie na indeksie wyszukiwarki) */
+const matchF=(r,f)=>!!r&&(f.mon.length?f.mon:Object.keys(MON)).some(m=>(r[m]||[]).some(p=>!f.providers.length||f.providers.includes(p.provider_id)));
+async function verify(items,f){const rs=await Promise.all(items.map(x=>getProv(x.media_type,x.id)));return items.filter((x,i)=>matchF(rs[i],f))}
+async function discoverVerified(type,f,page,want=10,maxPages=3){
+  const types=type==='mix'?['movie','tv']:[type];
+  let out=[],last=null,p=page;
+  for(let n=0;n<maxPages;n++,p++){
+    const ds=await Promise.all(types.map(t=>discover(t,f,p).then(d=>({t,d}))));
+    let items=ds.flatMap(({t,d})=>d.results.map(x=>({...x,media_type:t})));
+    if(type==='mix')items.sort((x,y)=>y.popularity-x.popularity);
+    out=out.concat(await verify(items,f));
+    last=ds[0].d;
+    if(out.length>=want||ds.every(({d})=>p>=d.total_pages))break;
+  }
+  return {items:out,page:p,total_pages:last?last.total_pages:1,total_results:last?last.total_results:0};
+}
 function fillBadge(card,r){
   const pv=$('.pv',card),pill=$('.pill',card);
   const offers=[...(r?.flatrate||[]),...(r?.free||[]),...(r?.ads||[])];
@@ -635,11 +651,7 @@ function renderHome(){
   rows.forEach(async(r,i)=>{
     const box=$('#row'+i);
     try{
-      let items;
-      if(r.type==='mix'){
-        const [a,b]=await Promise.all([discover('movie',r.f,1),discover('tv',r.f,1)]);
-        items=[...a.results.map(x=>({...x,media_type:'movie'})),...b.results.map(x=>({...x,media_type:'tv'}))].sort((x,y)=>y.popularity-x.popularity);
-      }else items=(await discover(r.type,r.f,1)).results.map(x=>({...x,media_type:r.type}));
+      const items=(await discoverVerified(r.type,r.f,1,12,3)).items;
       box.innerHTML=items.length?items.slice(0,20).map(x=>lcard(x)).join(''):'<div class="empty" style="width:300px">Nic tu teraz nie ma.</div>';
       watchCards(box);
       if(i<2){heroPool[i]=items.filter(x=>x.backdrop_path).slice(0,3);if(heroPool[0]&&heroPool[1])buildHero([heroPool[0][0],heroPool[1][0],heroPool[0][1],heroPool[1][1],heroPool[0][2]].filter(Boolean))}
@@ -664,6 +676,12 @@ async function buildHero(items){
   h._items=items;
   heroGo(0);
 }
+document.addEventListener('touchstart',e=>{const h=e.target.closest('#hero');if(!h||!h._items)return;const t=e.touches[0];h._sx=t.clientX;h._sy=t.clientY;h._st=Date.now()},{passive:true});
+document.addEventListener('touchend',e=>{const h=e.target.closest('#hero');if(!h||h._sx==null)return;const t=e.changedTouches[0];const dx=t.clientX-h._sx,dy=t.clientY-h._sy;h._sx=null;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.3){h._swiped=Date.now();heroGo(h._i+(dx<0?1:-1))}},{passive:true});
+document.addEventListener('click',e=>{const h=e.target.closest('#hero');if(h&&h._swiped&&Date.now()-h._swiped<400){e.preventDefault();e.stopPropagation()}},true);
+let mdown=null;
+document.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.target.closest('#hero'))mdown={x:e.clientX,y:e.clientY}});
+document.addEventListener('pointerup',e=>{if(!mdown)return;const h=$('#hero');const dx=e.clientX-mdown.x,dy=e.clientY-mdown.y;mdown=null;if(h&&h._items&&Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.3){h._swiped=Date.now();heroGo(h._i+(dx<0?1:-1))}});
 function heroGo(n){
   const h=$('#hero');if(!h||!h._items)return;
   const sl=$$('.slide',h),dots=$$('.dots button',h);
@@ -705,20 +723,23 @@ function renderBrowse(type){
   <button class="obtn morebtn" id="more-${type}" hidden>Pokaż więcej</button>`;
   loadBrowse(type,1);
 }
+const BSEQ={movie:0,tv:0};
 async function loadBrowse(type,page){
   const grid=$('#grid-'+type),more=$('#more-'+type),cnt=$('#count-'+type);
-  if(page===1){grid.innerHTML=skel(12);cnt.textContent='Szukam…'}
+  const seq=++BSEQ[type];
+  if(page===1){grid.innerHTML=skel(12);cnt.textContent='Szukam i sprawdzam dostępność…'}
   more.hidden=true;
   try{
-    const d=await discover(type,BF[type],page);
-    BP[type].page=d.page;
-    const html=d.results.map(x=>lcard({...x,media_type:type})).join('');
+    const d=await discoverVerified(type,BF[type],page,12,4);
+    if(seq!==BSEQ[type])return;
+    d.page=d.page;BP[type].page=d.page;
+    const html=d.items.map(x=>lcard(x)).join('');
     if(page===1)grid.innerHTML=html||'<div class="empty">Nic nie pasuje do tych filtrów. Poluzuj je trochę.</div>';
     else grid.insertAdjacentHTML('beforeend',html);
-    cnt.textContent=`Znaleziono: ${fmtNum(d.total_results)} ${type==='movie'?plural(d.total_results,'film','filmy','filmów'):plural(d.total_results,'serial','seriale','seriali')}`;
+    cnt.textContent=`Wyszukiwarka zwraca ok. ${fmtNum(d.total_results)} ${type==='movie'?plural(d.total_results,'film','filmy','filmów'):plural(d.total_results,'serial','seriale','seriali')}. Pokazuję tylko te potwierdzone w wybranych serwisach.`;
     more.hidden=d.page>=Math.min(d.total_pages,500);
     watchCards(grid);
-  }catch(e){grid.innerHTML=`<div class="err">${esc(errMsg(e))}</div>`;cnt.textContent=''}
+  }catch(e){if(seq!==BSEQ[type])return;grid.innerHTML=`<div class="err">${esc(errMsg(e))}</div>`;cnt.textContent=''}
 }
 function refreshFilterCount(type){const n=$(`#v-${type} summary .n`);if(n){const c=activeCount(BF[type]);n.textContent=c?c+' aktywne':''}}
 
@@ -733,7 +754,10 @@ async function randomPick(kind){
     if(!first.total_results){toast('Nic nie pasuje do filtrów');return}
     const page=1+Math.floor(Math.random()*Math.min(first.total_pages,kind==='mix'?15:20));
     const d=page===1?first:await discover(type,f,page);
-    const it=d.results[Math.floor(Math.random()*d.results.length)];
+    const ok=await verify(d.results.map(x=>({...x,media_type:type})),f);
+    const pool=ok.length?ok:(await verify(first.results.map(x=>({...x,media_type:type})),f));
+    if(!pool.length){toast('Nic nie pasuje do filtrów');return}
+    const it=pool[Math.floor(Math.random()*pool.length)];
     go(`#/${type}/${it.id}`);
   }catch(e){toast(errMsg(e))}
 }
@@ -1010,7 +1034,7 @@ document.addEventListener('click',async e=>{
     if(!val){st.className='status bad';st.textContent='Wklej klucz.';return}
     S.token=val;store.set('token',val);resetData();
     st.className='status';st.textContent='Sprawdzam…';
-    try{await loadCatalog();renderSettings();const s2=$('#tokStatus');s2.className='status ok';s2.innerHTML=`Działa. ${PV.list.length} serwisów w kraju: ${esc(regName(S.region))}. Sprawdź poniżej swoje serwisy i <a class="more" style="display:inline" href="#/">przejdź do Odkrywaj →</a>`;computeNotifs()}
+    try{await loadCatalog();BF.movie=newFilters();BF.tv=newFilters();renderSettings();const s2=$('#tokStatus');s2.className='status ok';s2.innerHTML=`Działa. ${PV.list.length} serwisów w kraju: ${esc(regName(S.region))}. Sprawdź poniżej swoje serwisy i <a class="more" style="display:inline" href="#/">przejdź do Odkrywaj →</a>`;computeNotifs()}
     catch(err){st.className='status bad';st.textContent=errMsg(err)}
     return;
   }
@@ -1043,7 +1067,7 @@ function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeou
 async function boot(){
   updCount();
   if(!S.token){route();return}
-  try{await loadCatalog()}catch(e){location.hash='#/ustawienia';route();const st=$('#tokStatus');if(st){st.className='status bad';st.textContent=errMsg(e)}return}
+  try{await loadCatalog();BF.movie=newFilters();BF.tv=newFilters()}catch(e){location.hash='#/ustawienia';route();const st=$('#tokStatus');if(st){st.className='status bad';st.textContent=errMsg(e)}return}
   route();
   computeNotifs();
 }
