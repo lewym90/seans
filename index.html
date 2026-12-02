@@ -401,6 +401,7 @@ select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,#9
 const IMG='https://image.tmdb.org/t/p/';
 const API='https://api.themoviedb.org/3';
 const LANG='pl-PL';
+const VERSION='1.2';
 const $=(s,r=document)=>r.querySelector(s);
 const $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -997,7 +998,7 @@ function renderSettings(){
    <section class="card2"><h2>4. Co liczy się jako „dostępne”</h2><p>Dotyczy Odkrywaj, rankingów, plakietki „Dostępny” i filtra „tylko moje”.</p>
     <div class="chips">${Object.entries(MON).map(([k,l])=>`<button class="chip ${S.mon.includes(k)?'on':''}" data-mon="${k}">${l}</button>`).join('')}</div></section>
    <section class="card2"><h2>5. Moja lista</h2><p>Do obejrzenia: ${S.watch.length}, obejrzane: ${S.seen.length}.</p><button class="obtn" id="clearList">Wyczyść obie listy</button></section>`:''}
-   <div class="foot">Dane o filmach i zdjęcia: TMDB. Dostępność w serwisach: JustWatch. Zwiastuny: YouTube. This product uses the TMDB API but is not endorsed or certified by TMDB.</div></div>`;
+   <div class="foot">Seans, wersja ${VERSION}. Dane o filmach i zdjęcia: TMDB. Dostępność w serwisach: JustWatch. Zwiastuny: YouTube. This product uses the TMDB API but is not endorsed or certified by TMDB.</div></div>`;
 }
 function resetData(){cache.clear();provCache.clear();for(const k in inited)delete inited[k];BF.movie=newFilters();BF.tv=newFilters();clearTimeout(heroTimer)}
 
@@ -1072,7 +1073,11 @@ async function boot(){
   computeNotifs();
 }
 boot();
-if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
+  const had=!!navigator.serviceWorker.controller;let reloaded=false;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!reloaded){reloaded=true;location.reload()}});
+  addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{r.update();document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update()})}).catch(()=>{}));
+}
 }
 </script>
 </body>
