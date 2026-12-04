@@ -300,6 +300,70 @@ select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,#9
 .toast{position:fixed;left:50%;bottom:calc(24px + var(--sab));transform:translateX(-50%);z-index:90;background:var(--ink);color:var(--bg);padding:10px 20px;border-radius:99px;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.5)}
 .foot{color:#5f6c77;font-size:12px;padding-top:30px;line-height:1.5}
 
+
+/* ---------- program TV ---------- */
+.tvbar{display:grid;gap:10px;margin-bottom:6px}
+.tday,.tslot,.tsub2,.topt{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.tday::-webkit-scrollbar,.tslot::-webkit-scrollbar,.tsub2::-webkit-scrollbar,.topt::-webkit-scrollbar,.tcats::-webkit-scrollbar{display:none}
+.tvbar .chip{flex:none}
+.tday .chip{font-weight:600}
+.tcats{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:4px 0}
+.tcat{flex:none;display:flex;align-items:center;gap:8px;min-height:46px;padding:0 16px;border-radius:12px;border:1px solid var(--line2);background:var(--panel);font-weight:600}
+.tcat small{font-size:12px;color:var(--dim);font-weight:700}
+.tcat.on{background:linear-gradient(180deg,#5eeaf8,#16c1d6);color:#02161b;border-color:transparent;box-shadow:0 0 18px rgba(34,211,238,.3)}
+.tcat.on small{color:#04454d}
+.tvlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(430px,1fr));gap:10px}
+.thour{grid-column:1/-1;font:600 21px/1 Oswald,Inter,sans-serif;color:var(--cyan);margin:16px 0 2px;padding-left:12px;border-left:3px solid var(--cyan)}
+.ti{display:grid;grid-template-columns:156px minmax(0,1fr);gap:14px;text-align:left;padding:8px;border-radius:14px;background:var(--panel);border:1px solid var(--line);width:100%;transition:border-color .2s}
+.ti:hover{border-color:rgba(34,211,238,.55)}
+.ti.on{border-color:rgba(34,197,94,.6)}
+.ti.sk{height:104px;animation:pulse 1s infinite alternate}
+.tim,.tvci{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:linear-gradient(135deg,#15222c,#0b1218);align-self:start}
+.tim>img,.tvci>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.tvc{align-self:start}
+.tlogo{position:absolute;left:6px;bottom:7px;display:flex;align-items:center;gap:5px;padding:2px 7px 2px 2px;border-radius:6px;background:rgba(0,0,0,.78);font-size:11px;max-width:calc(100% - 12px)}
+.tlogo img{width:22px;height:22px;object-fit:contain;background:#fff;border-radius:4px;padding:1px;flex:none}
+.tlogo b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.live{position:absolute;top:6px;left:6px;background:var(--green);color:#03250f;font-size:10.5px;font-weight:800;padding:1px 7px;border-radius:5px;text-transform:uppercase;letter-spacing:.5px}
+.tprog{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.18)}
+.tprog i{display:block;height:100%;background:var(--green)}
+.tt1{display:flex;gap:6px;align-items:baseline;font-size:13px;color:var(--dim)}
+.tt1 b{color:var(--ink);font:600 17px/1 Oswald,Inter,sans-serif}
+.chn{margin-left:auto;font-weight:600;color:#c9d3db;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-left:6px}
+.ti h3{margin:4px 0 0;font-size:16px;line-height:1.25}
+.tsub{font-size:13px;color:#c3ccd3;margin-top:1px}
+.tmeta{font-size:12.5px;color:var(--dim);margin-top:3px}
+.tfl{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.tf{font-size:11px;font-weight:700;padding:1px 7px;border-radius:5px;background:rgba(255,255,255,.08);color:#c9d3db}
+.tf.n{background:rgba(242,181,82,.14);color:#ffd892}
+.tf.m{background:rgba(34,211,238,.15);color:#a5f3fc}
+.tvstrip{grid-auto-columns:clamp(230px,21vw,290px)}
+.tvc{display:block;width:100%;text-align:left}
+.tvci{border:1px solid var(--line)}
+.tvc:hover .tvci{border-color:rgba(34,211,238,.6)}
+.tvc h3{margin:7px 0 0;font:600 14px/1.25 Inter,sans-serif;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tvc .py{font-size:12px;color:var(--dim);margin-top:2px}
+.ov.sheet{place-items:end center;padding:0}
+.tsheet{position:relative;width:min(760px,100%);max-height:92vh;overflow:auto;background:#0d141b;border:1px solid var(--line2);border-radius:20px 20px 0 0;padding-bottom:calc(16px + var(--sab))}
+.tsheet .ovx{top:10px;right:10px;background:rgba(0,0,0,.6)}
+.tsimg img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.tsb{padding:16px 20px 8px}
+.tsb .tt1{gap:12px;align-items:center;flex-wrap:wrap;padding-right:50px}
+.tsb .tlogo{position:static;background:none;padding:0;font-size:14px}
+.tsb h2{font:600 clamp(24px,3vw,30px)/1.15 "Playfair Display",Georgia,serif;margin:10px 0 4px}
+.tsb .tmeta{font-size:14px}
+.tsb .tprog{position:relative;display:block;margin-top:12px;border-radius:3px}
+.tsact{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.tsact .gold,.tsact .obtn{min-height:48px}
+.tcr{font-size:14px;color:#c9d3db;margin:10px 0 0}
+#tsother h3{font-size:17px;margin:22px 0 8px}
+.toth{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:11px 12px;border-radius:10px;background:var(--panel);border:1px solid var(--line);margin-bottom:6px;font-size:14px}
+.toth span{color:var(--dim);flex:1}
+.toth em{font-style:normal;color:#ffd892;font-size:12px;font-weight:700}
+.chgrp{margin-top:14px}
+.chgrp h3{font-size:14px;color:var(--dim);margin:0 0 8px;font-weight:600;text-transform:uppercase;letter-spacing:.8px}
+.pt img.lg{object-fit:contain;background:#fff;padding:2px}
+@media(min-width:701px){.ov.sheet{place-items:center;padding:16px}.tsheet{border-radius:20px}}
 /* ---------- laptop ---------- */
 @media (max-width:1280px){
   .dgrid{grid-template-columns:minmax(0,1fr) 270px}
@@ -334,7 +398,7 @@ select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,#9
   .mtop .btns{display:flex;gap:8px}
   .mtop .ib{width:42px;height:42px}
   .notif{top:calc(64px + var(--sat));right:12px}
-  .bnav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:40;padding:6px 4px calc(6px + var(--sab));background:rgba(9,14,20,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line)}
+  .bnav{display:grid;grid-template-columns:repeat(6,1fr);position:fixed;left:0;right:0;bottom:0;z-index:40;padding:6px 4px calc(6px + var(--sab));background:rgba(9,14,20,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line)}
   .bnav a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;font-size:11px;color:#8d9aa5;min-height:52px;position:relative}
   .bnav a.on{color:var(--cyan)}
   .bnav .cnt{position:absolute;top:2px;left:calc(50% + 6px);min-width:17px;padding:0 4px;border-radius:99px;background:var(--cyan2);color:#001;font-size:10px;font-weight:700;text-align:center}
@@ -361,6 +425,17 @@ select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,#9
   .pv img{width:22px;height:22px}
   .arr{display:none}
   .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 10px}
+  .tvlist{grid-template-columns:minmax(0,1fr)}
+  .tvbar{gap:8px}
+  .tvbar .chip{min-height:36px;padding:0 12px;font-size:14px}
+  .tcat{min-height:40px;padding:0 13px;font-size:15px}
+  #v-tvg .vhead{margin-bottom:10px}
+  #v-tvg .vhead h1{font-size:30px}
+  .ti{grid-template-columns:120px minmax(0,1fr);gap:10px;padding:7px}
+  .ti h3{font-size:15px}
+  .tt1 b{font-size:16px}
+  .tvstrip{grid-auto-columns:64vw}
+  .bnav a{font-size:10px}
   .vhead{padding-top:18px;padding-right:16px}
   .dtop{position:absolute;top:10px;left:12px;padding:0;min-height:0}
   .dbg{height:62vh}
@@ -419,6 +494,7 @@ select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,#9
   </section>
   <section id="v-list" class="view pad" hidden></section>
   <section id="v-person" class="view pad" hidden></section>
+  <section id="v-tvg" class="view pad" hidden></section>
   <section id="v-settings" class="view pad" hidden></section>
   <section id="v-detail" class="view" hidden></section>
 </main>
@@ -433,7 +509,7 @@ select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,#9
 const IMG='https://image.tmdb.org/t/p/';
 const API='https://api.themoviedb.org/3';
 const LANG='pl-PL';
-const VERSION='1.3';
+const VERSION='1.4';
 const $=(s,r=document)=>r.querySelector(s);
 const $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -500,9 +576,9 @@ const P_={
 const ic=(n,c='')=>`<svg class="ic ${c}" viewBox="0 0 24 24" aria-hidden="true">${P_[n]||''}</svg>`;
 
 /* ================= nawigacja ================= */
-const NAV=[['home','#/','Odkrywaj','home'],['movie','#/filmy','Filmy','film'],['tv','#/seriale','Seriale','tv'],['search','#/szukaj','Szukaj','search'],['list','#/lista','Moja lista','bookmark'],['settings','#/ustawienia','Ustawienia','gear']];
+const NAV=[['home','#/','Odkrywaj','home'],['movie','#/filmy','Filmy','film'],['tv','#/seriale','Seriale','tv'],['tvg','#/program','Program TV','broadcast'],['search','#/szukaj','Szukaj','search'],['list','#/lista','Moja lista','bookmark'],['settings','#/ustawienia','Ustawienia','gear']];
 $('#snav').innerHTML=NAV.map(([v,h,l,i])=>`<a href="${h}" data-nav="${v}">${ic(i)}<span>${l}</span>${v==='list'?'<span class="cnt" data-lc></span>':''}</a>`).join('');
-$('#bnav').innerHTML=NAV.slice(0,5).map(([v,h,l,i])=>`<a href="${h}" data-nav="${v}">${ic(i)}<span>${l==='Moja lista'?'Lista':l}</span>${v==='list'?'<span class="cnt" data-lc></span>':''}</a>`).join('');
+$('#bnav').innerHTML=NAV.slice(0,6).map(([v,h,l,i])=>`<a href="${h}" data-nav="${v}">${ic(i)}<span>${l==='Moja lista'?'Lista':l==='Program TV'?'TV':l}</span>${v==='list'?'<span class="cnt" data-lc></span>':''}</a>`).join('');
 $('.mtop [data-random]').innerHTML=ic('dice');
 $$('.bell').forEach(b=>b.innerHTML=ic('bell')+'<span class="dot" data-nc></span>');
 $$('.mtop a.ib,.tr a[href="#/ustawienia"]').forEach(a=>a.innerHTML=ic('user'));
@@ -644,11 +720,12 @@ function route(){
   if(!S.token&&a!=='ustawienia'){location.replace('#/ustawienia');return}
   if((a==='movie'||a==='tv')&&b){setNav(a);showView('detail');window.scrollTo(0,0);renderDetail(a,b);return}
   if(a==='osoba'&&b){setNav('search');showView('person');window.scrollTo(0,0);renderPerson(b);return}
-  const v={'':'home','filmy':'movie','seriale':'tv','szukaj':'search','lista':'list','ustawienia':'settings'}[a]||'home';
+  const v={'':'home','filmy':'movie','seriale':'tv','program':'tvg','szukaj':'search','lista':'list','ustawienia':'settings'}[a]||'home';
   setNav(v);showView(v);window.scrollTo(0,0);
   if(v==='home'&&!inited.home){inited.home=1;renderHome()}
   if((v==='movie'||v==='tv')&&!inited[v]){inited[v]=1;renderBrowse(v)}
   if(v==='list')renderList();
+  if(v==='tvg')renderTV();
   if(v==='settings')renderSettings();
   if(v==='search'&&matchMedia('(min-width:701px)').matches)setTimeout(()=>$('#q').focus(),60);
 }
@@ -678,7 +755,8 @@ function renderHome(){
   ].map(r=>({...r,f:{...base,...r.f}}));
   el._rows=rows;
   el.innerHTML=`<div class="hero" id="hero"><div class="slide on"><div class="hin"><div class="kick">Twoje serwisy</div><h1 class="htt">Co dziś oglądamy?</h1><p class="hov">Ładuję to, co jest teraz najpopularniejsze na twoich platformach…</p></div></div></div>
-  <div class="pad"><div class="gchips">${[...G.movie].map(([id,n])=>`<button class="chip" data-genre="${id}">${esc(n)}</button>`).join('')}</div>${rows.map((r,i)=>`<section class="row"><div class="rhead"><h2>${esc(r.t)}${r.s?`<span class="sub">${esc(r.s)}</span>`:''}</h2><a class="more" href="#" data-row="${i}"><span class="mhide">Zobacz </span>wszystkie ${ic('arrow')}</a></div>
+  <div class="pad"><div class="gchips">${[...G.movie].map(([id,n])=>`<button class="chip" data-genre="${id}">${esc(n)}</button>`).join('')}</div>
+  <section class="row"><div class="rhead"><h2>Dziś wieczorem w TV<span class="sub">Filmy na twoich kanałach</span></h2><a class="more" href="#/program" data-tvfilms><span class="mhide">Program </span>TV ${ic('arrow')}</a></div><div class="rwrap"><div class="strip tvstrip" id="tvhome">${'<div class="tvc"><div class="tvci" style="animation:pulse 1s infinite alternate"></div></div>'.repeat(5)}</div></div></section>${rows.map((r,i)=>`<section class="row"><div class="rhead"><h2>${esc(r.t)}${r.s?`<span class="sub">${esc(r.s)}</span>`:''}</h2><a class="more" href="#" data-row="${i}"><span class="mhide">Zobacz </span>wszystkie ${ic('arrow')}</a></div>
     <div class="rwrap"><div class="strip" id="row${i}" data-ri="${i}">${skel(8)}</div><button class="arr l" data-scroll="-1" aria-label="Wstecz" hidden>${ic('back')}</button><button class="arr r" data-scroll="1" aria-label="Dalej">${ic('next')}</button></div></section>`).join('')}
   <div class="foot">Dane o filmach i zdjęcia: TMDB. Dostępność w serwisach: JustWatch. This product uses the TMDB API but is not endorsed or certified by TMDB.</div></div>`;
   const loadRow=async i=>{
@@ -693,6 +771,7 @@ function renderHome(){
   const rio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){rio.unobserve(e.target);loadRow(+e.target.dataset.ri)}}),{rootMargin:'500px'});
   $$('.strip[data-ri]',el).forEach(x=>rio.observe(x));
   loadRow(0);
+  homeTVRow();
 }
 async function buildHero(items){
   const h=$('#hero');if(!h||h.dataset.built)return;h.dataset.built='1';
@@ -1006,11 +1085,176 @@ function zoom(path){
 }
 function closeOv(){const o=$('#ov');o.hidden=true;o.innerHTML='';document.body.style.overflow=''}
 
+/* ================= Program TV ================= */
+const TVDATA='https://raw.githubusercontent.com/lewym90/seans/tv-data/';
+const TV={meta:null,days:{},loading:{}};
+const TVCATS=[['film','Filmy'],['serial','Seriale'],['sport','Sport'],['dok','Dokumenty'],['dzieci','Dla dzieci'],['rozr','Rozrywka'],['info','Informacje'],['all','Wszystko']];
+const TVSLOTS=[['next','Teraz i za chwilę'],['evening','Wieczór 18–23'],['night','Noc 23–5'],['morning','Rano 5–12'],['afternoon','Popołudnie 12–18'],['all','Cały dzień']];
+const FG={akcja:'Akcja i sensacja',komedia:'Komedia',thriller:'Thriller i kryminał',horror:'Horror',scifi:'Sci-fi i fantasy',przygoda:'Przygodowy',animacja:'Animacja',romans:'Romans',wojenny:'Wojenny',western:'Western',biografia:'Biograficzny i historyczny',dramat:'Dramat i obyczaj',familijny:'Familijny'};
+const DVBT=['TVP 1','TVP 2','Polsat','TVN','TV 4','TV Puls','TVN 7','TV 6','Puls 2','Super Polsat','TTV','Fokus TV','METRO','NOWA TV','ZOOM TV','WP','Stopklatka TV','TVP Info','TVP Kultura','TVP Historia','TVP Sport','TVP ABC','TVP 3','TVP Dokument','TVP Rozrywka','Polsat News','Kino Polska','13TV HD','Kanal Zero TV','Polsat Rodzina'];
+S.channels=store.get('channels',null);
+const TVS={day:'',slot:'all',cat:'film',sub:'',norep:false,mine:true,matches:false,sort:'time'};
+const tvDayKey=d=>{const x=new Date(d);if(x.getHours()<5)x.setDate(x.getDate()-1);return ymd(x)};
+const hm=t=>{const d=new Date(t*1000);return `${pad2(d.getHours())}:${pad2(d.getMinutes())}`};
+const chOf=p=>TV.meta.channels[p.c];
+const myCh=p=>!S.channels||S.channels.includes(chOf(p).id);
+async function tvMeta(){if(TV.meta)return TV.meta;const r=await fetch(TVDATA+'meta.json',{cache:'no-cache'});if(!r.ok)throw new Error('TV');TV.meta=await r.json();return TV.meta}
+function tvDay(d){
+  if(TV.days[d])return Promise.resolve(TV.days[d]);
+  if(!TV.loading[d])TV.loading[d]=fetch(TVDATA+d+'.json').then(r=>{if(!r.ok)throw new Error('TV');return r.json()}).then(a=>{a.forEach((p,i)=>p._i=i);a._d=d;TV.days[d]=a;return a}).catch(e=>{delete TV.loading[d];throw e});
+  return TV.loading[d];
+}
+function dayLabel(d){
+  const t=tvDayKey(Date.now());
+  const tm=new Date(t+'T12:00:00');tm.setDate(tm.getDate()+1);
+  if(d===t)return 'Dziś';if(d===ymd(tm))return 'Jutro';
+  const x=new Date(d+'T12:00:00');return cap(x.toLocaleDateString('pl-PL',{weekday:'short'}))+' '+x.getDate()+'.'+pad2(x.getMonth()+1);
+}
+function inSlot(p,slot,d){
+  const now=Date.now()/1000;
+  const base=new Date(d+'T00:00:00').getTime()/1000;
+  const h=x=>base+x*3600;
+  switch(slot){
+    case 'next':return p.e>now&&p.s<now+3*3600;
+    case 'morning':return p.s>=h(5)&&p.s<h(12);
+    case 'afternoon':return p.s>=h(12)&&p.s<h(18);
+    case 'evening':return p.s>=h(18)&&p.s<h(23);
+    case 'night':return p.s>=h(23)&&p.s<h(29);
+    default:return true;
+  }
+}
+function tvFilter(arr,{cat=TVS.cat,sub=TVS.sub,slot=TVS.slot,skipSub=false}={}){
+  const now=Date.now()/1000;const today=arr._d===tvDayKey(Date.now());
+  return arr.filter(p=>(cat==='all'||p.k===cat)&&(!TVS.mine||myCh(p))&&(!TVS.norep||!p.rp)&&(!today||p.e>now)&&inSlot(p,slot,arr._d)
+    &&(skipSub||!sub||(cat==='film'?(sub==='pl'?/polska/i.test(p.co||''):p.fg===sub):cat==='sport'?p.sd===sub:true))
+    &&(cat!=='sport'||!TVS.matches||p.m));
+}
+function tvMetaLine(p){
+  return [p.y,p.co,p.g&&p.g.toLowerCase()!==String(p.y)?p.g:'',p.ep,p.r?`★ ${String(p.r).replace('.',',')}/10`:'',p.age?p.age+'+':''].filter(Boolean).map(esc).join(' · ');
+}
+function progress(p){const now=Date.now()/1000;if(p.s>now||p.e<now)return '';return `<span class="tprog"><i style="width:${Math.round((now-p.s)/(p.e-p.s)*100)}%"></i></span>`}
+function tvItem(p){
+  const ch=chOf(p);const now=Date.now()/1000;const on=p.s<=now&&p.e>now;
+  return `<button class="ti${on?' on':''}" data-ti="${p._i}" data-td="${esc(TVS.day)}">
+    <div class="tim">${p.i?`<img loading="lazy" src="${esc(p.i)}" alt="" onerror="this.remove()">`:''}<span class="tlogo">${ch.l?`<img loading="lazy" src="${esc(ch.l)}" alt="" onerror="this.remove()">`:''}<b>${esc(ch.n)}</b></span>${on?'<span class="live">Teraz</span>':''}${progress(p)}</div>
+    <div class="tit"><div class="tt1"><b>${hm(p.s)}</b><span>– ${hm(p.e)}</span><span class="chn">${esc(ch.n)}</span></div>
+    <h3>${esc(p.t)}</h3>${p.st?`<div class="tsub">${esc(p.st)}</div>`:''}<div class="tmeta">${tvMetaLine(p)}</div>
+    <div class="tfl">${p.m?'<span class="tf m">Mecz</span>':''}${p.rp?'<span class="tf">Powtórka</span>':''}${p.k==='sport'&&p.sd&&p.sd!=='Inne'?`<span class="tf">${esc(p.sd)}</span>`:''}</div></div></button>`;
+}
+function tvCard(p,d){
+  const ch=chOf(p);
+  return `<button class="tvc" data-ti="${p._i}" data-td="${esc(d)}"><div class="tvci">${p.i?`<img loading="lazy" src="${esc(p.i)}" alt="" onerror="this.remove()">`:''}<span class="tlogo">${ch.l?`<img src="${esc(ch.l)}" alt="" onerror="this.remove()">`:''}<b>${esc(ch.n)}</b></span>${p.r?`<span class="pr">${ic('star')}${String(p.r).replace('.',',')}</span>`:''}${progress(p)}</div>
+  <h3>${esc(p.t)}</h3><div class="py">${hm(p.s)} · ${esc(ch.n)}${p.y?' · '+esc(p.y):''}</div></button>`;
+}
+async function renderTV(){
+  const el=$('#v-tvg');
+  el.innerHTML=`<div class="vhead"><div><h1>Program TV</h1><p>Ładuję program…</p></div></div><div class="tvlist">${'<div class="ti sk"></div>'.repeat(6)}</div>`;
+  try{
+    const m=await tvMeta();
+    const today=tvDayKey(Date.now());
+    const days=m.days.filter(d=>d>=today);
+    if(!TVS.day||!days.includes(TVS.day))TVS.day=days[0]||today;
+    const arr=await tvDay(TVS.day);
+    drawTV(arr,days);
+    days.filter(d=>d!==TVS.day).slice(0,2).forEach(d=>tvDay(d).catch(()=>{}));
+  }catch(e){el.innerHTML=`<div class="vhead"><div><h1>Program TV</h1></div></div><div class="err">Nie udało się pobrać programu TV. Sprawdź internet i spróbuj za chwilę.</div>`}
+}
+function drawTV(arr,days){
+  const el=$('#v-tvg');const m=TV.meta;
+  days=days||m.days.filter(d=>d>=tvDayKey(Date.now()));
+  const isToday=TVS.day===tvDayKey(Date.now());
+  const slots=TVSLOTS.filter(([k])=>isToday||k!=='next');
+  if(!isToday&&TVS.slot==='next')TVS.slot='evening';
+  const counts={};for(const [k] of TVCATS)counts[k]=tvFilter(arr,{cat:k,skipSub:true}).length;
+  const list=tvFilter(arr);
+  if(TVS.sort==='rate')list.sort((a,b)=>(b.r||0)-(a.r||0)||a.s-b.s);else list.sort((a,b)=>a.s-b.s||a.c-b.c);
+  let subs='';
+  if(TVS.cat==='film'){
+    const base=tvFilter(arr,{skipSub:true});const c={};base.forEach(p=>{if(p.fg)c[p.fg]=(c[p.fg]||0)+1});
+    const pl=base.filter(p=>/polska/i.test(p.co||'')).length;
+    subs=`<button class="chip ${!TVS.sub?'on':''}" data-tvsub="">Wszystkie (${base.length})</button>`+(pl?`<button class="chip ${TVS.sub==='pl'?'on':''}" data-tvsub="pl">Polskie (${pl})</button>`:'')+Object.keys(FG).filter(k=>c[k]).map(k=>`<button class="chip ${TVS.sub===k?'on':''}" data-tvsub="${k}">${FG[k]} (${c[k]})</button>`).join('');
+  }else if(TVS.cat==='sport'){
+    const base=tvFilter(arr,{skipSub:true});const c={};base.forEach(p=>{c[p.sd||'Inne']=(c[p.sd||'Inne']||0)+1});
+    subs=`<button class="chip ${!TVS.sub?'on':''}" data-tvsub="">Wszystkie (${base.length})</button>`+Object.entries(c).sort((a,b)=>(a[0]==='Inne')-(b[0]==='Inne')||b[1]-a[1]).map(([k,n])=>`<button class="chip ${TVS.sub===k?'on':''}" data-tvsub="${esc(k)}">${esc(k)} (${n})</button>`).join('')+`<button class="chip ${TVS.matches?'on':''}" data-tvtog="matches">Tylko mecze i gale</button>`;
+  }
+  const nowList=isToday&&TVS.slot!=='next'?tvFilter(arr,{slot:'next'}).filter(p=>p.s<=Date.now()/1000).sort((a,b)=>(b.r||0)-(a.r||0)||a.c-b.c).slice(0,24):[];
+  const nCh=S.channels?S.channels.length:m.channels.length;
+  // grupowanie po godzinach
+  let html='',last='';
+  if(TVS.sort==='time'){for(const p of list){const h=hm(p.s).slice(0,2)+':00';if(h!==last){html+=`<div class="thour">${h}</div>`;last=h}html+=tvItem(p)}}
+  else html=list.map(tvItem).join('');
+  const gen=new Date(m.generated*1000);
+  el.innerHTML=`<div class="vhead"><div><h1>Program TV</h1><p>${esc(nCh)} ${plural(nCh,'kanał','kanały','kanałów')}${S.channels?' (twoje)':''} · <a class="more" style="display:inline;min-height:0" href="#/ustawienia" data-tvch>Wybierz kanały</a></p></div></div>
+  <div class="tvbar">
+    <div class="chips tday">${days.map(d=>`<button class="chip ${d===TVS.day?'on':''}" data-tvday="${d}">${esc(dayLabel(d))}</button>`).join('')}</div>
+    <div class="chips tslot">${slots.map(([k,l])=>`<button class="chip ${TVS.slot===k?'on':''}" data-tvslot="${k}">${l}</button>`).join('')}</div>
+    <div class="tcats">${TVCATS.map(([k,l])=>`<button class="tcat ${TVS.cat===k?'on':''}" data-tvcat="${k}">${l}<small>${counts[k]}</small></button>`).join('')}</div>
+    <div class="chips tsub2">${subs}<button class="chip ${TVS.norep?'on':''}" data-tvtog="norep">Bez powtórek</button>${S.channels?`<button class="chip ${TVS.mine?'on':''}" data-tvtog="mine">Tylko moje kanały</button>`:''}<button class="chip ${TVS.sort==='rate'?'on':''}" data-tvtog="sort">Od najlepiej ocenianych</button></div>
+  </div>
+  ${nowList.length?`<section class="row"><div class="rhead"><h2>Teraz w TV<span class="sub">${esc(TVCATS.find(c=>c[0]===TVS.cat)[1])} · trwa właśnie</span></h2></div><div class="strip tvstrip">${nowList.map(p=>tvCard(p,TVS.day)).join('')}</div></section>`:''}
+  <div class="rhead" style="margin-top:24px"><h2>${esc(TVCATS.find(c=>c[0]===TVS.cat)[1])} · ${esc(dayLabel(TVS.day).toLowerCase())}<span class="sub">${list.length} ${plural(list.length,'pozycja','pozycje','pozycji')}${isToday?', bez tych, które już się skończyły':''}</span></h2></div>
+  <div class="tvlist">${html||'<div class="empty">Nic nie pasuje do wybranych filtrów. Zmień porę dnia albo kategorię.</div>'}</div>
+  <div class="foot">Program TV: epg.ovh (kodiwpigulce.pl), aktualizacja ${esc(gen.toLocaleString('pl-PL',{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'}))}. Godziny emisji mogą się zmienić – w razie wątpliwości sprawdź u nadawcy.</div>`;
+}
+function tvOtherAirings(p){
+  const out=[];const key=p.t.toLowerCase();
+  for(const d of Object.keys(TV.days).sort())for(const q of TV.days[d])if(q.t.toLowerCase()===key&&(q.ep||'')===(p.ep||'')&&!(d===p._d&&q._i===p._i)&&q.e>Date.now()/1000)out.push([d,q]);
+  return out.sort((a,b)=>a[1].s-b[1].s).slice(0,12);
+}
+async function openTVItem(d,i){
+  const arr=TV.days[d];if(!arr)return;const p=arr[i];p._d=d;const ch=chOf(p);
+  const o=$('#ov');o.className='ov sheet';
+  const canSeans=(p.k==='film'||p.k==='serial')&&S.token;
+  o.innerHTML=`<div class="tsheet" role="dialog" aria-label="${esc(p.t)}"><button class="ovx" data-close aria-label="Zamknij">${ic('x')}</button>
+   ${p.i?`<div class="tsimg"><img src="${esc(p.i)}" alt="" onerror="this.parentNode.remove()"></div>`:''}
+   <div class="tsb"><div class="tt1"><span class="tlogo">${ch.l?`<img src="${esc(ch.l)}" alt="" onerror="this.remove()">`:''}<b>${esc(ch.n)}</b></span><b>${esc(dayLabel(d))}, ${hm(p.s)}–${hm(p.e)}</b></div>
+   <h2>${esc(p.t)}</h2>${p.st?`<div class="tsub">${esc(p.st)}</div>`:''}<div class="tmeta">${tvMetaLine(p)}</div>${progress(p)}
+   <div class="tsact"><button class="gold" data-ics="${esc(d)}:${p._i}">${ic('bell')}Przypomnij (kalendarz)</button>${canSeans?`<button class="obtn" data-tvseans="${esc(d)}:${p._i}">${ic('play')}Szczegóły i zwiastun</button>`:''}</div>
+   ${p.d?`<p class="dov">${esc(p.d)}</p>`:''}
+   ${p.dr?`<p class="tcr"><b>Reżyseria:</b> ${esc(p.dr)}</p>`:''}${p.a?`<p class="tcr"><b>Obsada:</b> ${esc(p.a)}</p>`:''}
+   <div id="tsother"></div></div></div>`;
+  o.hidden=false;document.body.style.overflow='hidden';
+  await Promise.all(TV.meta.days.filter(x=>x>=tvDayKey(Date.now())).map(x=>tvDay(x).catch(()=>{})));
+  const oth=tvOtherAirings(p);const box=$('#tsother');
+  if(box&&oth.length)box.innerHTML=`<h3>Inne emisje</h3>${oth.map(([dd,q])=>`<button class="toth" data-ti="${q._i}" data-td="${esc(dd)}"><b>${esc(dayLabel(dd))} ${hm(q.s)}</b><span>${esc(chOf(q).n)}</span>${q.rp?'':'<em>premiera</em>'}</button>`).join('')}`;
+}
+function icsFor(p){
+  const f=t=>new Date(t*1000).toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
+  const e=s=>String(s||'').replace(/\\/g,'\\\\').replace(/\n/g,'\\n').replace(/[,;]/g,m=>'\\'+m);
+  const ch=chOf(p).n;
+  return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Seans//Program TV//PL','CALSCALE:GREGORIAN','BEGIN:VEVENT',`UID:${p.s}-${p.c}@seans`,`DTSTAMP:${f(Date.now()/1000)}`,`DTSTART:${f(p.s)}`,`DTEND:${f(p.e)}`,`SUMMARY:${e(p.t+' – '+ch)}`,`LOCATION:${e(ch)}`,`DESCRIPTION:${e((p.d||'').slice(0,300))}`,'BEGIN:VALARM','TRIGGER:-PT10M','ACTION:DISPLAY',`DESCRIPTION:${e(p.t+' za 10 minut na '+ch)}`,'END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+}
+async function tvToSeans(p){
+  toast('Szukam w bazie filmów…');
+  try{
+    const type=p.k==='film'?'movie':'tv';
+    const q={query:p.t,language:LANG,include_adult:false};
+    if(type==='movie'&&p.y)q.year=p.y;
+    let r=await api('/search/'+type,q);
+    if(!r.results.length&&q.year){delete q.year;r=await api('/search/'+type,q)}
+    if(!r.results.length){toast('Nie znalazłem tego tytułu w bazie');return}
+    closeOv();go(`#/${type}/${r.results[0].id}`);
+  }catch(e){toast(errMsg(e))}
+}
+/* rząd na stronie głównej: filmy dziś wieczorem w TV */
+async function homeTVRow(){
+  const box=$('#tvhome');if(!box)return;
+  try{
+    await tvMeta();const d=tvDayKey(Date.now());const arr=await tvDay(d);
+    const now=Date.now()/1000;const base=new Date(d+'T00:00:00').getTime()/1000;
+    let items=arr.filter(p=>p.k==='film'&&myCh(p)&&p.e>now&&p.s>=Math.max(now-1800,base+17*3600)&&p.s<base+24*3600);
+    items.sort((a,b)=>(!!a.rp-!!b.rp)||(b.r||0)-(a.r||0)||a.s-b.s);items=items.slice(0,20).sort((a,b)=>a.s-b.s);
+    if(!items.length){box.closest('section').remove();return}
+    box.innerHTML=items.map(p=>tvCard(p,d)).join('');
+  }catch(e){const s=box.closest('section');if(s)s.remove()}
+}
+
 /* ================= Ustawienia ================= */
 let pfilter='',installEvt=null;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e;if(current==='settings')renderSettings()});
 function renderSettings(){
   const el=$('#v-settings');
+  if(!TV.meta&&!TV._mt){TV._mt=1;tvMeta().then(()=>{if(current==='settings'){const y=scrollY;renderSettings();scrollTo(0,y);if(location.hash.includes('kanaly'))$('#chsec')?.scrollIntoView()}}).catch(()=>{})}
   const plist=PV.list.filter(p=>!pfilter||p.provider_name.toLowerCase().includes(pfilter));
   const regions=['PL','DE','GB','US','FR','ES','IT','NL','CZ','SK','IE','SE','NO'];
   const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
@@ -1033,6 +1277,9 @@ function renderSettings(){
     <div class="provgrid">${plist.map(p=>`<label class="pt ${mine(p)?'on':''}"><input type="checkbox" data-pid="${esc(p.provider_id)}" ${mine(p)?'checked':''}><img src="${IMG}w92${esc(p.logo_path)}" alt="" loading="lazy"><span>${esc(p.provider_name)}</span></label>`).join('')||'<p>Brak wyników.</p>'}</div></section>
    <section class="card2"><h2>4. Co liczy się jako „dostępne”</h2><p>Dotyczy Odkrywaj, rankingów, plakietki „Dostępny” i filtra „tylko moje”.</p>
     <div class="chips">${Object.entries(MON).map(([k,l])=>`<button class="chip ${S.mon.includes(k)?'on':''}" data-mon="${k}">${l}</button>`).join('')}</div></section>
+   <section class="card2" id="chsec"><h2>Moje kanały TV (<span id="chcount">${S.channels?S.channels.length:'wszystkie'}</span>)</h2><p>Zaznacz kanały, które masz w swojej kablówce, satelicie lub antenie. Program TV pokaże tylko je.</p>
+    ${TV.meta?`<div class="inline"><button class="obtn" data-chpre="all">Wszystkie</button><button class="obtn" data-chpre="dvbt">Naziemne (antena)</button><button class="obtn" data-chpre="none">Odznacz wszystko</button></div>
+    ${[...new Set(TV.meta.channels.map(c=>c.g))].map(g=>`<div class="chgrp"><h3>${esc(g)}</h3><div class="provgrid" style="max-height:none">${TV.meta.channels.filter(c=>c.g===g).map(c=>{const on=!S.channels||S.channels.includes(c.id);return `<label class="pt ${on?'on':''}"><input type="checkbox" data-chid="${esc(c.id)}" ${on?'checked':''}>${c.l?`<img class="lg" src="${esc(c.l)}" alt="" loading="lazy" onerror="this.remove()">`:''}<span>${esc(c.n)}</span></label>`}).join('')}</div></div>`).join('')}`:'<p>Ładuję listę kanałów…</p>'}</section>
    <section class="card2"><h2>5. Moja lista</h2><p>Do obejrzenia: ${S.watch.length}, obejrzane: ${S.seen.length}.</p><button class="obtn" id="clearList">Wyczyść obie listy</button></section>`:''}
    <div class="foot">Seans, wersja ${VERSION}. Dane o filmach i zdjęcia: TMDB. Dostępność w serwisach: JustWatch. Zwiastuny: YouTube. This product uses the TMDB API but is not endorsed or certified by TMDB.</div></div>`;
 }
@@ -1044,6 +1291,17 @@ document.addEventListener('click',async e=>{
   const bell=t.closest('.bell');if(bell){e.stopPropagation();openNotif(bell);return}
   if(!t.closest('#notif'))closeNotif();
   if(t.closest('[data-close]')||t.id==='ov'||(t.closest('#ov.lb')&&t.tagName==='IMG')){closeOv();return}
+  const tvi=t.closest('[data-ti]');if(tvi){openTVItem(tvi.dataset.td,+tvi.dataset.ti);return}
+  const ics=t.closest('[data-ics]');if(ics){const [d,i]=ics.dataset.ics.split(':');const p=TV.days[d][+i];const blob=new Blob([icsFor(p)],{type:'text/calendar'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=(p.t.replace(/[^\wąćęłńóśźżĄĆĘŁŃÓŚŹŻ ]+/g,'').slice(0,40)||'program')+'.ics';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);toast('Otwórz plik, żeby dodać przypomnienie do kalendarza');return}
+  const tsn=t.closest('[data-tvseans]');if(tsn){const [d,i]=tsn.dataset.tvseans.split(':');tvToSeans(TV.days[d][+i]);return}
+  const tday=t.closest('[data-tvday]');if(tday){TVS.day=tday.dataset.tvday;TVS.sub='';$$('[data-tvday]').forEach(b=>b.classList.toggle('on',b===tday));tvDay(TVS.day).then(a=>drawTV(a)).catch(()=>toast('Nie udało się pobrać programu'));return}
+  const tsl=t.closest('[data-tvslot]');if(tsl){TVS.slot=tsl.dataset.tvslot;drawTV(TV.days[TVS.day]);return}
+  const tct=t.closest('[data-tvcat]');if(tct){TVS.cat=tct.dataset.tvcat;TVS.sub='';TVS.matches=false;drawTV(TV.days[TVS.day]);return}
+  const tsb=t.closest('[data-tvsub]');if(tsb){TVS.sub=tsb.dataset.tvsub;drawTV(TV.days[TVS.day]);return}
+  const ttg=t.closest('[data-tvtog]');if(ttg){const k=ttg.dataset.tvtog;if(k==='sort')TVS.sort=TVS.sort==='rate'?'time':'rate';else TVS[k]=!TVS[k];drawTV(TV.days[TVS.day]);return}
+  if(t.closest('[data-tvfilms]')){TVS.cat='film';TVS.sub='';TVS.slot='evening';TVS.day='';return}
+  if(t.closest('[data-tvch]')){e.preventDefault();go('#/ustawienia');setTimeout(()=>$('#chsec')?.scrollIntoView({behavior:'smooth'}),400);return}
+  const chp=t.closest('[data-chpre]');if(chp){const k=chp.dataset.chpre;S.channels=k==='all'?null:k==='none'?[]:TV.meta.channels.map(c=>c.id).filter(id=>DVBT.includes(id));store.set('channels',S.channels);const y=scrollY;renderSettings();scrollTo(0,y);return}
   const pl=t.closest('[data-play]');if(pl){play(pl.dataset.play);return}
   const zm=t.closest('[data-zoom]');if(zm){zoom(zm.dataset.zoom);return}
   if(t.closest('[data-back]')){if(history.length>1)history.back();else go('#/');return}
@@ -1087,6 +1345,7 @@ document.addEventListener('change',e=>{
   const t=e.target;
   const s=t.closest('[data-s]');
   if(s){const type=s.closest('#v-movie')?'movie':'tv';BF[type][s.dataset.s]=s.value;refreshFilterCount(type);loadBrowse(type,1);return}
+  if(t.dataset.chid){const all=TV.meta.channels.map(c=>c.id);if(!S.channels)S.channels=[...all];const i=S.channels.indexOf(t.dataset.chid);if(t.checked&&i<0)S.channels.push(t.dataset.chid);if(!t.checked&&i>=0)S.channels.splice(i,1);if(S.channels.length===all.length)S.channels=null;store.set('channels',S.channels);t.closest('.pt').classList.toggle('on',t.checked);const cc=$('#chcount');if(cc)cc.textContent=S.channels?S.channels.length:'wszystkie';return}
   if(t.dataset.pid){const id=+t.dataset.pid;const i=S.providers.indexOf(id);if(t.checked&&i<0)S.providers.push(id);if(!t.checked&&i>=0)S.providers.splice(i,1);store.set('providers',S.providers);t.closest('.pt').classList.toggle('on',t.checked);const pc=$('#pcount');if(pc)pc.textContent=S.providers.length;resetData();return}
   if(t.id==='region'){S.region=t.value;store.set('region',S.region);S.providers=null;resetData();loadCatalog().then(renderSettings).catch(err=>toast(errMsg(err)))}
 });
@@ -1095,7 +1354,7 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Escape'){if(!$('#ov').hidden)closeOv();else closeNotif()}
   if(current==='home'&&$('#ov').hidden&&(e.key==='ArrowRight'||e.key==='ArrowLeft')&&!/INPUT|SELECT/.test(document.activeElement?.tagName||'')&&window.scrollY<300){const h=$('#hero');if(h&&h._items)heroGo(h._i+(e.key==='ArrowRight'?1:-1))}
 });
-const strips=new MutationObserver(()=>{$$('.rwrap').forEach(w=>{if(w.dataset.b)return;w.dataset.b=1;const s=$('.strip',w),l=$('.arr.l',w),r=$('.arr.r',w);const upd=()=>{l.hidden=s.scrollLeft<10;r.hidden=s.scrollLeft+s.clientWidth>=s.scrollWidth-10};s.addEventListener('scroll',upd,{passive:true});setTimeout(upd,1500)})});
+const strips=new MutationObserver(()=>{$$('.rwrap').forEach(w=>{if(w.dataset.b)return;w.dataset.b=1;const s=$('.strip',w),l=$('.arr.l',w),r=$('.arr.r',w);if(!l||!r)return;const upd=()=>{l.hidden=s.scrollLeft<10;r.hidden=s.scrollLeft+s.clientWidth>=s.scrollWidth-10};s.addEventListener('scroll',upd,{passive:true});setTimeout(upd,1500)})});
 strips.observe(document.body,{childList:true,subtree:true});
 
 let tt;
