@@ -1,4 +1,4 @@
-name: Program TV
+name: Program TV i kina
 
 on:
   schedule:
@@ -23,6 +23,9 @@ jobs:
           python-version: "3.12"
       - name: Pobierz i przygotuj program
         run: python tools/epg.py out
+      - name: Pobierz repertuar kin
+        run: python tools/kino.py out
+        continue-on-error: true
       - name: Opublikuj na gałęzi tv-data
         run: |
           cd out
