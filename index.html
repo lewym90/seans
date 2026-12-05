@@ -395,6 +395,36 @@ select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,#9
 .ksh h2{font:600 clamp(22px,3vw,28px)/1.15 "Playfair Display",Georgia,serif;margin:0 0 6px}
 .ksh .ic{width:15px;height:15px;color:var(--gold);vertical-align:-2px}
 .kdh{font-size:15px;margin:18px 0 0;color:var(--cyan)}
+
+/* ---------- nowości, wyszukiwanie wspólne ---------- */
+.pnew{position:absolute;right:6px;top:6px;font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;padding:2px 7px;border-radius:5px;background:linear-gradient(180deg,#ffd58a,#e9a13d);color:#1e1300;box-shadow:0 2px 8px rgba(0,0,0,.5)}
+.snav .cnt.nn,.bnav .cnt.nn{background:var(--gold);color:#1e1300}
+.pf+.pnew{top:36px}
+#newsTop{padding-top:calc(16px + var(--sat))}
+#newsTop:empty{display:none}
+.ntop{background:linear-gradient(180deg,rgba(242,181,82,.10),rgba(242,181,82,.02));border:1px solid rgba(242,181,82,.35);border-radius:18px;padding:16px 16px 14px;margin-bottom:18px}
+.ntop .rhead h2{border-left-color:var(--gold)}
+.ntop .more{color:var(--gold)}
+.nseen{display:inline-flex;align-items:center;gap:8px;margin-top:12px;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line2);font-size:14px;font-weight:600;color:#dbe3e8}
+.nseen .ic{width:17px;height:17px}
+.nbar{display:flex;align-items:center;gap:14px;padding:12px 16px;border-radius:14px;background:var(--panel);border:1px solid var(--line);margin-bottom:16px}
+.nbar>.ic{color:var(--gold)}
+.nbar span{flex:1}
+.nbar b{display:block;font-size:15px}
+.nbar small{color:var(--dim);font-size:13px}
+.nic{width:72px;aspect-ratio:16/9;border-radius:8px;display:grid;place-items:center;background:rgba(242,181,82,.15);color:var(--gold)}
+.ni small.hl{color:#86efac}
+.xs{margin-bottom:22px}
+.xs h2,.xsh{font-size:20px;margin:6px 0 10px;padding-left:12px;border-left:3px solid var(--cyan)}
+.xs h2 small{font-size:13px;color:var(--dim);font-weight:400;margin-left:6px}
+.kx{flex:1;color:var(--ink)!important}
+.kx b{display:block}
+.kx small{display:block;color:var(--dim);font-size:13px;margin-top:2px}
+.tchn{font-style:normal;display:inline-flex;align-items:center;gap:5px;color:#dbe3e8}
+.tchn img{width:18px;height:18px;object-fit:contain;background:#fff;border-radius:3px}
+.imdb{font-size:12px;font-weight:800;color:#000;background:#f5c518;border-radius:5px;padding:2px 7px;margin-left:4px}
+#imdbr{display:inline-flex;align-items:center;gap:8px}
+#tvk .toth{background:rgba(16,24,32,.85)}
 /* ---------- laptop ---------- */
 @media (max-width:1280px){
   .dgrid{grid-template-columns:minmax(0,1fr) 270px}
@@ -431,7 +461,7 @@ select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,#9
   .mtop .btns{gap:6px}
   .mlogo{font-size:22px}
   .notif{top:calc(64px + var(--sat));right:12px}
-  .bnav{display:grid;grid-template-columns:repeat(6,1fr);position:fixed;left:0;right:0;bottom:0;z-index:40;padding:6px 4px calc(6px + var(--sab));background:rgba(9,14,20,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line)}
+  .bnav{display:grid;grid-template-columns:repeat(7,1fr);position:fixed;left:0;right:0;bottom:0;z-index:40;padding:6px 4px calc(6px + var(--sab));background:rgba(9,14,20,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line)}
   .bnav a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;font-size:11px;color:#8d9aa5;min-height:52px;position:relative}
   .bnav a.on{color:var(--cyan)}
   .bnav .cnt{position:absolute;top:2px;left:calc(50% + 6px);min-width:17px;padding:0 4px;border-radius:99px;background:var(--cyan2);color:#001;font-size:10px;font-weight:700;text-align:center}
@@ -474,7 +504,8 @@ select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,#9
   .ti h3{font-size:15px}
   .tt1 b{font-size:16px}
   .tvstrip{grid-auto-columns:64vw}
-  .bnav a{font-size:10px}
+  .bnav a{font-size:9.5px;letter-spacing:-.1px}
+  .bnav .ic{width:21px;height:21px}
   .vhead{padding-top:18px;padding-right:16px}
   .dtop{position:absolute;top:10px;left:12px;padding:0;min-height:0}
   .dbg{height:62vh}
@@ -526,6 +557,7 @@ select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,#9
     <div class="sbig"><div class="in"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input type="search" id="q" placeholder="Np. Diuna, Breaking Bad, Cillian Murphy" autocomplete="off" enterkeyhint="search"></div>
       <select id="qtype" aria-label="Typ"><option value="">Wszystko</option><option value="movie">Filmy</option><option value="tv">Seriale</option></select>
       <button class="chip" id="qmine">Tylko na moich serwisach</button></div>
+    <div id="qx"></div>
     <div class="people" id="qpeople"></div>
     <p class="count" id="qcount"></p>
     <div class="grid" id="qgrid"></div>
@@ -535,6 +567,7 @@ select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,#9
   <section id="v-person" class="view pad" hidden></section>
   <section id="v-tvg" class="view pad" hidden></section>
   <section id="v-kino" class="view pad" hidden></section>
+  <section id="v-nowosci" class="view pad" hidden></section>
   <section id="v-settings" class="view pad" hidden></section>
   <section id="v-detail" class="view" hidden></section>
 </main>
@@ -549,7 +582,7 @@ select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,#9
 const IMG='https://image.tmdb.org/t/p/';
 const API='https://api.themoviedb.org/3';
 const LANG='pl-PL';
-const VERSION='1.5';
+const VERSION='1.6';
 const $=(s,r=document)=>r.querySelector(s);
 const $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -612,14 +645,15 @@ const P_={
  layers:'<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',
  x:'<path d="M6 6l12 12M18 6L6 18"/>',
  list:'<path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01"/>',
+ spark:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 3v4M17 5h4M5 17v4M3 19h4"/>',
  ticket:'<path d="M3 8a2 2 0 0 0 0 4v0a2 2 0 0 1 0 4v2h18v-2a2 2 0 0 1 0-4 2 2 0 0 0 0-4V6H3z" transform="translate(0 -1)"/><path d="M14 6v12" stroke-dasharray="2 2" transform="translate(0 -1)"/>'
 };
 const ic=(n,c='')=>`<svg class="ic ${c}" viewBox="0 0 24 24" aria-hidden="true">${P_[n]||''}</svg>`;
 
 /* ================= nawigacja ================= */
-const NAV=[['home','#/','Odkrywaj','home'],['movie','#/filmy','Filmy','film'],['tv','#/seriale','Seriale','tv'],['tvg','#/program','Program TV','broadcast'],['kino','#/kino','Kino','ticket'],['search','#/szukaj','Szukaj','search'],['list','#/lista','Moja lista','bookmark'],['settings','#/ustawienia','Ustawienia','gear']];
-$('#snav').innerHTML=NAV.map(([v,h,l,i])=>`<a href="${h}" data-nav="${v}">${ic(i)}<span>${l}</span>${v==='list'?'<span class="cnt" data-lc></span>':''}</a>`).join('');
-$('#bnav').innerHTML=NAV.filter(n=>n[0]!=='search'&&n[0]!=='settings').map(([v,h,l,i])=>`<a href="${h}" data-nav="${v}">${ic(i)}<span>${l==='Moja lista'?'Lista':l==='Program TV'?'TV':l}</span>${v==='list'?'<span class="cnt" data-lc></span>':''}</a>`).join('');
+const NAV=[['home','#/','Odkrywaj','home'],['nowosci','#/nowosci','Nowości','spark'],['movie','#/filmy','Filmy','film'],['tv','#/seriale','Seriale','tv'],['tvg','#/program','Program TV','broadcast'],['kino','#/kino','Kino','ticket'],['search','#/szukaj','Szukaj','search'],['list','#/lista','Moja lista','bookmark'],['settings','#/ustawienia','Ustawienia','gear']];
+$('#snav').innerHTML=NAV.map(([v,h,l,i])=>`<a href="${h}" data-nav="${v}">${ic(i)}<span>${l}</span>${v==='list'?'<span class="cnt" data-lc></span>':''}${v==='nowosci'?'<span class="cnt nn" data-nn></span>':''}</a>`).join('');
+$('#bnav').innerHTML=NAV.filter(n=>n[0]!=='search'&&n[0]!=='settings').map(([v,h,l,i])=>`<a href="${h}" data-nav="${v}">${ic(i)}<span>${l==='Moja lista'?'Lista':l==='Program TV'?'TV':l}</span>${v==='list'?'<span class="cnt" data-lc></span>':''}${v==='nowosci'?'<span class="cnt nn" data-nn></span>':''}</a>`).join('');
 $('.mtop [data-random]').innerHTML=ic('dice');$('#msearch').innerHTML=ic('search');
 $$('.bell').forEach(b=>b.innerHTML=ic('bell')+'<span class="dot" data-nc></span>');
 $$('.mtop a.ib[href="#/ustawienia"],.tr a[href="#/ustawienia"]').forEach(a=>a.innerHTML=ic('user'));
@@ -720,7 +754,7 @@ function pcard(it,type){
   const v=+it.vote_average||0;
   const flag=inL(S.seen,it.id,type)?`<span class="pf seen" title="Obejrzane">${ic('check')}</span>`:inL(S.watch,it.id,type)?`<span class="pf" title="Na liście">${ic('bookmark')}</span>`:'';
   return `<a class="pc" href="#/${esc(type)}/${esc(it.id)}" data-id="${esc(it.id)}" data-type="${esc(type)}"><div class="pp">${it.poster_path?`<img class="po" loading="lazy" src="${IMG}w342${esc(it.poster_path)}" alt="">`:`<div class="nop">${esc(title)}</div>`}
-    ${v?`<span class="pr">${ic('star')}${fmtRate(v)}</span>`:''}${flag}<span class="pv"></span></div>
+    ${v?`<span class="pr">${ic('star')}${fmtRate(v)}</span>`:''}${flag}${NEWSET.has((type==='movie'?'m':'t')+it.id)?'<span class="pnew">Nowe</span>':''}<span class="pv"></span></div>
     <h3>${esc(title)}</h3><div class="py">${date?esc(date.slice(0,4))+' · ':''}${type==='tv'?'Serial':'Film'}</div></a>`;
 }
 const skel=n=>Array.from({length:n},()=>'<div class="pc sk"><div class="pp"></div></div>').join('');
@@ -756,18 +790,20 @@ function setNav(v){$$('[data-nav]').forEach(a=>a.classList.toggle('on',a.dataset
 function showView(v){$$('.view').forEach(s=>s.hidden=s.id!=='v-'+v);current=v}
 function route(){
   closeNotif();
+  tryImport();
   const h=decodeURIComponent(location.hash.replace(/^#\/?/,''));
   const [a,b]=h.split('/');
   if(!S.token&&a!=='ustawienia'){location.replace('#/ustawienia');return}
   if((a==='movie'||a==='tv')&&b){setNav(a);showView('detail');window.scrollTo(0,0);renderDetail(a,b);return}
   if(a==='osoba'&&b){setNav('search');showView('person');window.scrollTo(0,0);renderPerson(b);return}
-  const v={'':'home','filmy':'movie','seriale':'tv','program':'tvg','kino':'kino','szukaj':'search','lista':'list','ustawienia':'settings'}[a]||'home';
+  const v={'':'home','filmy':'movie','seriale':'tv','program':'tvg','kino':'kino','nowosci':'nowosci','szukaj':'search','lista':'list','ustawienia':'settings'}[a]||'home';
   setNav(v);showView(v);window.scrollTo(0,0);
   if(v==='home'&&!inited.home){inited.home=1;renderHome()}
   if((v==='movie'||v==='tv')&&!inited[v]){inited[v]=1;renderBrowse(v)}
   if(v==='list')renderList();
   if(v==='tvg')renderTV();
   if(v==='kino')renderKino();
+  if(v==='nowosci')renderNews();
   if(v==='settings')renderSettings();
   if(v==='search'&&matchMedia('(min-width:701px)').matches)setTimeout(()=>$('#q').focus(),60);
 }
@@ -796,7 +832,7 @@ function renderHome(){
     {t:'Dla dzieci i rodziny',type:'mix',f:{sort:'pop',gor:{movie:'16|10751',tv:'16|10762'}}},
   ].map(r=>({...r,f:{...base,...r.f}}));
   el._rows=rows;
-  el.innerHTML=`<div class="hero" id="hero"><div class="slide on"><div class="hin"><div class="kick">Twoje serwisy</div><h1 class="htt">Co dziś oglądamy?</h1><p class="hov">Ładuję to, co jest teraz najpopularniejsze na twoich platformach…</p></div></div></div>
+  el.innerHTML=`<div id="newsTop" class="pad"></div><div class="hero" id="hero"><div class="slide on"><div class="hin"><div class="kick">Twoje serwisy</div><h1 class="htt">Co dziś oglądamy?</h1><p class="hov">Ładuję to, co jest teraz najpopularniejsze na twoich platformach…</p></div></div></div>
   <div class="pad"><div class="gchips">${[...G.movie].map(([id,n])=>`<button class="chip" data-genre="${id}">${esc(n)}</button>`).join('')}</div>
   <section class="row"><div class="rhead"><h2>Dziś wieczorem w TV<span class="sub">Filmy na twoich kanałach</span></h2><a class="more" href="#/program" data-tvfilms><span class="mhide">Program </span>TV ${ic('arrow')}</a></div><div class="rwrap"><div class="strip tvstrip" id="tvhome">${'<div class="tvc"><div class="tvci" style="animation:pulse 1s infinite alternate"></div></div>'.repeat(5)}</div></div></section>
   <section class="row"><div class="rhead"><h2>W kinach w Lublinie<span class="sub">Najczęściej grane w tym tygodniu</span></h2><a class="more" href="#/kino"><span class="mhide">Repertuar </span>kin ${ic('arrow')}</a></div><div class="rwrap"><div class="strip" id="kinohome">${skel(6)}</div></div></section>${rows.map((r,i)=>`<section class="row"><div class="rhead"><h2>${esc(r.t)}${r.s?`<span class="sub">${esc(r.s)}</span>`:''}</h2><a class="more" href="#" data-row="${i}"><span class="mhide">Zobacz </span>wszystkie ${ic('arrow')}</a></div>
@@ -816,6 +852,7 @@ function renderHome(){
   loadRow(0);
   homeTVRow();
   homeKinoRow();
+  homeNews();
 }
 async function buildHero(items){
   const h=$('#hero');if(!h||h.dataset.built)return;h.dataset.built='1';
@@ -932,7 +969,8 @@ $('#qmore').addEventListener('click',()=>runSearch(SQ.page+1));
 async function runSearch(page){
   const grid=$('#qgrid'),cnt=$('#qcount'),more=$('#qmore'),ppl=$('#qpeople');
   more.hidden=true;
-  if(!SQ.q){grid.innerHTML='';cnt.textContent='';ppl.innerHTML='';return}
+  if(!SQ.q){grid.innerHTML='';cnt.textContent='';ppl.innerHTML='';$('#qx').innerHTML='';return}
+  if(page===1)searchElsewhere(SQ.q);
   if(page===1){grid.innerHTML=skel(6);ppl.innerHTML=''}
   try{
     const d=await api('/search/multi',{query:SQ.q,language:LANG,page,include_adult:false});
@@ -995,20 +1033,34 @@ const itemOf=(d,type)=>({id:d.id,type,title:d.title||d.name,poster_path:d.poster
 /* ================= Powiadomienia ================= */
 let NOTIFS=[];
 async function computeNotifs(){
-  const tvs=S.watch.filter(x=>x.type==='tv').slice(-40);
   const out=[];
+  const tvs=S.watch.filter(x=>x.type==='tv').slice(-40);
   await Promise.all(tvs.map(x=>queue(()=>api(`/tv/${x.id}`,{language:LANG})).then(d=>{
     const nx=d.next_episode_to_air,ls=d.last_episode_to_air;
-    if(nx&&nx.air_date>=TODAY&&nx.air_date<=daysAgo(-7))out.push({d,ep:nx,when:nx.air_date,txt:`Nowy odcinek ${nx.air_date===TODAY?'dziś':fmtDate(nx.air_date)}`});
-    else if(ls&&ls.air_date>=daysAgo(7)&&ls.air_date<=TODAY)out.push({d,ep:ls,when:ls.air_date,txt:`Nowy odcinek już jest (${fmtDate(ls.air_date)})`});
+    const ep=e=>` · S${e.season_number}E${e.episode_number}${e.name?' „'+e.name+'”':''}`;
+    if(nx&&nx.air_date>=TODAY&&nx.air_date<=daysAgo(-7))out.push({href:`#/tv/${d.id}`,img:d.backdrop_path,t:d.name,txt:`Nowy odcinek ${nx.air_date===TODAY?'dziś':fmtDate(nx.air_date)}`+ep(nx),w:nx.air_date});
+    else if(ls&&ls.air_date>=daysAgo(7)&&ls.air_date<=TODAY)out.push({href:`#/tv/${d.id}`,img:d.backdrop_path,t:d.name,txt:`Nowy odcinek już jest (${fmtDate(ls.air_date)})`+ep(ls),w:ls.air_date});
   }).catch(()=>{})));
-  NOTIFS=out.sort((a,b)=>a.when<b.when?-1:1);
+  const nd=await newsData();
+  if(nd&&S.providers){
+    const wk=new Set(S.watch.map(x=>(x.type==='movie'?'m':'t')+x.id));const lim=Date.now()/1000-7*86400;
+    for(const e of nd.events){
+      if(!wk.has(e.k)||e.t<lim)continue;
+      const href=`#/${e.k[0]==='m'?'movie':'tv'}/${e.k.slice(1)}`;const w=ymd(new Date(e.t*1000));
+      const mineA=(e.a||[]).filter(id=>S.providers.includes(id)),mineR=(e.r||[]).filter(id=>S.providers.includes(id));
+      if(mineA.length)out.push({href,img:e.b,t:e.n,txt:`Z twojej listy – już dostępne: ${mineA.map(pname).filter(Boolean).join(', ')}`,w,hl:1});
+      if(mineR.length)out.push({href,img:e.b,t:e.n,txt:`Z twojej listy – zniknęło z: ${mineR.map(pname).filter(Boolean).join(', ')}`,w});
+    }
+  }
+  NOTIFS=out.sort((a,b)=>a.w<b.w?1:-1);
   $$('[data-nc]').forEach(x=>x.textContent=NOTIFS.length||'');
 }
 function openNotif(btn){
   const n=$('#notif');
   if(!n.hidden){closeNotif();return}
-  n.innerHTML=`<h4>Nowe odcinki seriali z twojej listy</h4>`+(NOTIFS.length?NOTIFS.map(x=>`<a class="ni" href="#/tv/${esc(x.d.id)}">${x.d.backdrop_path?`<img src="${IMG}w300${esc(x.d.backdrop_path)}" alt="">`:'<img alt="">'}<span><b>${esc(x.d.name)}</b><small>${esc(x.txt)} · S${esc(x.ep.season_number)}E${esc(x.ep.episode_number)}${x.ep.name?' „'+esc(x.ep.name)+'”':''}</small></span></a>`).join(''):'<div class="ni-empty">Brak nowych odcinków w tym tygodniu. Dodawaj seriale do listy, a dam znać, gdy wyjdzie coś nowego.</div>');
+  const nn=NEWSET.size;
+  n.innerHTML=(nn?`<a class="ni" href="#/nowosci"><span class="nic">${ic('spark')}</span><span><b>${nn} ${plural(nn,'nowy tytuł','nowe tytuły','nowych tytułów')} od ostatniej wizyty</b><small>Zobacz nowości na twoich serwisach</small></span></a>`:'')+
+   `<h4>Twoja lista</h4>`+(NOTIFS.length?NOTIFS.map(x=>`<a class="ni" href="${esc(x.href)}">${x.img?`<img src="${IMG}w300${esc(x.img)}" alt="">`:'<img alt="">'}<span><b>${esc(x.t)}</b><small${x.hl?' class="hl"':''}>${esc(x.txt)}</small></span></a>`).join(''):'<div class="ni-empty">Nic nowego. Dodawaj filmy i seriale do listy, a dam znać, gdy pojawią się na twoich serwisach albo wyjdzie nowy odcinek.</div>');
   n.hidden=false;
 }
 function closeNotif(){const n=$('#notif');if(n)n.hidden=true}
@@ -1030,6 +1082,8 @@ async function renderDetail(type,id){
     el.innerHTML=detailHTML(d,type,wp);
     document.title=(d.title||d.name)+' – Seans';
     if(type==='movie'&&d.belongs_to_collection) loadCollection(d.belongs_to_collection.id,d.id);
+    imdbRating(d.external_ids?.imdb_id).then(r=>{const b=$('#imdbr');if(r&&b)b.innerHTML=`<span class="imdb">IMDb</span><span class="bigr" style="font-size:26px">${fmtRate(r[0])}</span><span class="votes">(${fmtVotes(r[1])})</span>`});
+    detailElsewhere(d,type);
   }catch(e){el.innerHTML=`<div class="pad"><div class="dtop"><button class="back" data-back aria-label="Wróć">${ic('back')}</button></div><div class="err" style="margin-top:20px">${esc(errMsg(e))}</div></div>`}
 }
 function titleHTML(t){const i=t.indexOf(': ');return i>0?`${esc(t.slice(0,i+1))} <span>${esc(t.slice(i+2))}</span>`:esc(t)}
@@ -1078,7 +1132,7 @@ function detailHTML(d,type,wp){
      <div class="dposter">${d.poster_path?`<img src="${IMG}w500${esc(d.poster_path)}" alt="Plakat: ${esc(title)}">`:''}</div>
      <div class="dtt"><h1 class="dtitle">${titleHTML(title)}</h1>${orig&&orig!==title?`<div class="dorig">${esc(orig)}</div>`:''}
        <div class="dmeta"><span>${type==='tv'?'Serial':'Film'}</span>${date?`<i></i><span>${esc(date.slice(0,4))}</span>`:''}${dur?`<i></i><span>${esc(dur)}</span>`:''}${genres?`<i></i><span>${esc(genres)}</span>`:''}</div>
-       <div class="drate"><span class="tmdb">TMDB</span>${v?`<span class="bigr">${ic('star')}${fmtRate(v)}</span><span class="votes">(${fmtNum(d.vote_count)} ${plural(d.vote_count,'głos','głosy','głosów')})</span>`:'<span class="votes">Brak ocen</span>'}${cert?`<span class="age">${esc(cert)}</span>`:''}
+       <div class="drate"><span class="tmdb">TMDB</span>${v?`<span class="bigr">${ic('star')}${fmtRate(v)}</span><span class="votes">(${fmtNum(d.vote_count)} ${plural(d.vote_count,'głos','głosy','głosów')})</span>`:'<span class="votes">Brak ocen</span>'}${cert?`<span class="age">${esc(cert)}</span>`:''}<span id="imdbr"></span>
        <span class="ext">${imdb?`<a href="https://www.imdb.com/title/${esc(imdb)}/" target="_blank" rel="noopener">IMDb ↗</a>`:''}<a href="https://www.filmweb.pl/search?q=${encodeURIComponent(title)}" target="_blank" rel="noopener">Filmweb ↗</a></span></div></div>
      <div class="drest">${d.tagline?`<p class="dtag">${esc(d.tagline)}</p>`:''}<p class="dov">${esc(d.overview||d._en||'Brak opisu.')}</p>${!d.overview&&d._en?'<p class="dnote">Brak polskiego opisu, pokazuję angielski.</p>':''}
        <div class="dact">${trailer?`<button class="gold" data-play="${esc(trailer.key)}">${ic('play')}Odtwórz zwiastun</button>`:''}
@@ -1086,6 +1140,7 @@ function detailHTML(d,type,wp){
        <button class="obtn ${iS?'on':''}" id="bSeen">${ic('check')}<span>Obejrzane</span></button></div></div>
    </div>
    <div class="dgrid"><div class="dmain">
+     <section class="dsec" id="tvk" hidden></section>
      <section class="dsec"><h2>Gdzie obejrzeć <small>Sprawdź, gdzie możesz legalnie obejrzeć ten tytuł (${esc(regName(S.region))}).</small></h2>${whereHTML(wp)}</section>
      ${cast.length?`<section class="dsec"><h2>Obsada</h2><div class="cast">${cast.map(c=>`<a href="#/osoba/${esc(c.id)}" title="Filmografia: ${esc(c.name)}">${c.profile_path?`<img loading="lazy" src="${IMG}w185${esc(c.profile_path)}" alt="">`:''}<span class="cn"><b>${esc(c.name)}</b><small>${esc(c.character||c.roles?.[0]?.character||'')}</small></span></a>`).join('')}</div></section>`:''}
      ${bds.length?`<section class="dsec"><h2>Galeria <small>${bds.length} ${plural(bds.length,'kadr','kadry','kadrów')}</small></h2><div class="gal">${bds.map(b=>`<button data-zoom="${esc(b.file_path)}" aria-label="Powiększ kadr"><img loading="lazy" src="${IMG}w780${esc(b.file_path)}" alt=""></button>`).join('')}</div></section>`:''}
@@ -1396,6 +1451,148 @@ async function homeKinoRow(){
   }catch(e){const s=box.closest('section');if(s)s.remove()}
 }
 
+/* ================= Nowości ================= */
+const NEWS={d:null,p:null};
+const VIS={prev:store.get('visPrev',0),last:store.get('visLast',0)};
+function visitTick(){
+  const now=Date.now()/1000;
+  if(!VIS.last||now-VIS.last>1800){VIS.prev=VIS.last||0;store.set('visPrev',VIS.prev);return true}
+  return false;
+}
+let newSession=visitTick();VIS.last=Date.now()/1000;store.set('visLast',VIS.last);
+setInterval(()=>{if(!document.hidden){VIS.last=Date.now()/1000;store.set('visLast',VIS.last)}},60000);
+const newsBase=()=>Math.max(VIS.prev||0,store.get('newsSeen',0))||Date.now()/1000-86400;
+async function newsData(force){
+  if(NEWS.d&&!force)return NEWS.d;
+  NEWS.p=fetch(TVDATA+'nowosci.json'+(force?'?t='+Date.now():''),{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null).then(d=>{NEWS.d=d;return d});
+  return NEWS.p;
+}
+/* nowości dla mnie: tytuł doszedł do jednego z moich serwisów i wcześniej nie był dostępny na żadnym z nich */
+function myNews(){
+  const d=NEWS.d;if(!d||!S.providers)return [];
+  const mineId=id=>S.providers.includes(id);
+  const best=new Map();
+  for(const e of d.events){
+    if(!e.a||!e.a.some(mineId)||(e.o||[]).some(mineId))continue;
+    const type=e.k[0]==='m'?'movie':'tv';const id=+e.k.slice(1);
+    if(inL(S.seen,id,type))continue;
+    const cur=best.get(e.k);if(!cur||cur.t<e.t)best.set(e.k,e);
+  }
+  return [...best.values()].filter(e=>e.p||e.vc>=5).map(e=>({...e,id:+e.k.slice(1),media_type:e.k[0]==='m'?'movie':'tv',title:e.n,poster_path:e.p,backdrop_path:e.b,vote_average:e.v,release_date:e.y?e.y+'-01-01':''}));
+}
+let NEWSET=new Set();
+function refreshNewSet(){const b=newsBase();NEWSET=new Set(myNews().filter(e=>e.t>b).map(e=>e.k));$$('[data-nn]').forEach(x=>x.textContent=NEWSET.size||'')}
+function agoText(ts){const m=Math.round((Date.now()/1000-ts)/60);if(m<60)return m<=1?'przed chwilą':`${m} min temu`;const h=Math.round(m/60);if(h<24)return `${h} godz. temu`;const d=Math.round(h/24);return d===1?'wczoraj':`${d} dni temu`}
+async function homeNews(){
+  const box=$('#newsTop');if(!box)return;
+  const d=await newsData();
+  if(!d){box.remove();return}
+  refreshNewSet();
+  const b=newsBase();const all=myNews();const fresh=all.filter(e=>e.t>b).sort((x,y)=>y.pop-x.pop);
+  const week=all.filter(e=>e.t>Date.now()/1000-7*86400).length;
+  const since=VIS.prev?`od ostatniej wizyty (${agoText(VIS.prev)})`:'z ostatniej doby';
+  if(!fresh.length){
+    box.innerHTML=`<a class="nbar" href="#/nowosci">${ic('bell')}<span><b>Brak nowości ${esc(since)}</b><small>${week?`${week} ${plural(week,'nowy tytuł','nowe tytuły','nowych tytułów')} w ostatnim tygodniu`:'Śledzę twoje serwisy i dam znać, gdy coś dojdzie'}</small></span>${ic('arrow')}</a>`;return;
+  }
+  box.innerHTML=`<section class="ntop"><div class="rhead"><h2>Nowe ${esc(since)}<span class="sub">${fresh.length} ${plural(fresh.length,'tytuł','tytuły','tytułów')} doszło do twoich serwisów</span></h2><a class="more" href="#/nowosci">Wszystkie ${ic('arrow')}</a></div>
+   <div class="rwrap"><div class="strip" id="newsStrip">${fresh.slice(0,30).map(x=>pcard(x)).join('')}</div></div>
+   <button class="nseen" data-newsseen>${ic('check')}Oznacz jako przejrzane</button></section>`;
+  watchCards(box);
+}
+let newsTab='all';
+async function renderNews(){
+  const el=$('#v-nowosci');
+  el.innerHTML=`<div class="vhead"><div><h1>Nowości</h1><p>Ładuję…</p></div></div><div class="grid">${skel(8)}</div>`;
+  const d=await newsData(true);
+  if(!d){el.innerHTML=`<div class="vhead"><div><h1>Nowości</h1></div></div><div class="empty">Nowości jeszcze się zbierają. Pierwszy spis twoich serwisów powstaje automatycznie; zmiany pojawią się tutaj od następnego spisu (zwykle w ciągu kilku–kilkunastu godzin).</div>`;return}
+  refreshNewSet();
+  const b=newsBase();
+  let all=myNews().filter(e=>newsTab==='all'||e.media_type===newsTab);
+  const fresh=all.filter(e=>e.t>b).sort((x,y)=>y.pop-x.pop);
+  const older=all.filter(e=>e.t<=b).sort((x,y)=>y.t-x.t||y.pop-x.pop);
+  const groups=[];let cur=null;
+  for(const e of older){const day=ymd(new Date(e.t*1000));if(!cur||cur.day!==day){cur={day,items:[]};groups.push(cur)}cur.items.push(e)}
+  groups.forEach(g=>g.items.sort((x,y)=>y.pop-x.pop));
+  const dl=day=>{const t=ymd(new Date());const y=new Date();y.setDate(y.getDate()-1);if(day===t)return 'Dziś';if(day===ymd(y))return 'Wczoraj';const x=new Date(day+'T12:00:00');return cap(x.toLocaleDateString('pl-PL',{weekday:'long',day:'numeric',month:'long'}))};
+  const since=VIS.prev?`Od ostatniej wizyty (${agoText(VIS.prev)})`:'Z ostatniej doby';
+  el.innerHTML=`<div class="vhead"><div><h1>Nowości</h1><p>Tytuły, które właśnie doszły do twoich serwisów. Śledzę zmiany od ${esc(new Date(d.baseline*1000).toLocaleDateString('pl-PL',{day:'numeric',month:'long'}))}, ostatni spis: ${esc(agoText(d.generated))}.</p></div>${fresh.length?`<button class="gbtn" data-newsseen>${ic('check')}Oznacz jako przejrzane</button>`:''}</div>
+   <div class="chips" style="margin-bottom:6px">${[['all','Wszystko'],['movie','Filmy'],['tv','Seriale']].map(([k,l])=>`<button class="chip ${newsTab===k?'on':''}" data-ntab="${k}">${l}</button>`).join('')}</div>
+   <section class="row"><div class="rhead"><h2>${esc(since)}<span class="sub">${fresh.length} ${plural(fresh.length,'nowość','nowości','nowości')}</span></h2></div>
+   ${fresh.length?`<div class="grid">${fresh.map(x=>pcard(x)).join('')}</div>`:'<div class="empty">Nic nowego od ostatniej wizyty. Niżej znajdziesz wcześniejsze nowości.</div>'}</section>
+   ${groups.map(g=>`<section class="row"><div class="rhead"><h2>${esc(dl(g.day))}<span class="sub">${g.items.length} ${plural(g.items.length,'tytuł','tytuły','tytułów')}</span></h2></div><div class="grid">${g.items.map(x=>pcard(x)).join('')}</div></section>`).join('')}
+   <div class="foot">Nowości pochodzą z porównywania kolejnych spisów katalogów (TMDB / JustWatch, co ok. 4 godziny). Serwisy aktualizują te dane mniej więcej raz na dobę, więc nowy tytuł może się tu pojawić z kilkunastogodzinnym opóźnieniem.</div>`;
+  watchCards(el);
+}
+function markNewsSeen(){store.set('newsSeen',Date.now()/1000);refreshNewSet();toast('Oznaczono jako przejrzane');if(current==='nowosci')renderNews();else{const s=$('#newsTop');if(s){homeNews()}}}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)return;if(visitTick()){VIS.last=Date.now()/1000;store.set('visLast',VIS.last);newsData(true).then(()=>{refreshNewSet();if(current==='home')homeNews();computeNotifs()})}});
+
+/* ================= Wspólne wyszukiwanie: TV + kino ================= */
+const nrm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ł/g,'l').replace(/[^a-z0-9]+/g,' ').trim();
+async function tvAllDays(){const m=await tvMeta();const today=tvDayKey(Date.now());await Promise.all(m.days.filter(d=>d>=today).map(d=>tvDay(d).catch(()=>null)));return Object.keys(TV.days).filter(d=>d>=today).sort()}
+async function findElsewhere(match){
+  const out={tv:[],kino:[]};const now=Date.now()/1000;
+  try{const days=await tvAllDays();for(const d of days)for(const p of TV.days[d])if(p.e>now&&(p.k==='film'||p.k==='serial'||p.k==='dok'||p.k==='dzieci'||p.k==='rozr')&&match(p.t,p))out.tv.push([d,p])}catch(e){}
+  try{const k=await kinoData();const today=ymd(new Date());for(const [key,f] of Object.entries(k.films))if(match(f.t,f)){const ss=k.shows.filter(s=>s.f===key&&s.d>=today&&kOn(s.c));if(ss.length)out.kino.push([key,f,ss])}}catch(e){}
+  out.tv.sort((a,b)=>a[1].s-b[1].s);
+  return out;
+}
+function tvRowsHTML(list,max=10){
+  return list.slice(0,max).map(([d,p])=>{const ch=chOf(p);return `<button class="toth" data-ti="${p._i}" data-td="${esc(d)}"><b>${esc(dayLabel(d))} ${hm(p.s)}</b><span><i class="tchn">${ch.l?`<img src="${esc(ch.l)}" alt="" onerror="this.remove()">`:''}${esc(ch.n)}</i> · ${esc(p.t)}${p.ep?' · '+esc(p.ep):''}</span>${p.rp?'':'<em>1. emisja</em>'}</button>`}).join('')+(list.length>max?`<div class="dnote">i jeszcze ${list.length-max} ${plural(list.length-max,'emisja','emisje','emisji')}</div>`:'');
+}
+function kinoRowsHTML(list){
+  return list.map(([key,f,ss])=>{const days=[...new Set(ss.map(s=>s.d))].slice(0,2);return `<button class="toth" data-kf="${esc(key)}"><span class="kx"><b>${esc(f.t)}</b><small>${days.map(d=>`${esc(kDayLabel(d))}: ${[...new Set(ss.filter(s=>s.d===d).map(s=>s.h))].slice(0,6).join(', ')}`).join(' · ')}</small></span><em>${ss.length} ${plural(ss.length,'seans','seanse','seansów')}</em></button>`}).join('');
+}
+async function searchElsewhere(q){
+  const box=$('#qx');if(!box)return;
+  const n=nrm(q);if(n.length<3){box.innerHTML='';return}
+  box.innerHTML='<p class="count">Szukam też w telewizji i w kinach…</p>';
+  const r=await findElsewhere(t=>nrm(t).includes(n));
+  if(nrm($('#q').value)!==n)return;
+  box.innerHTML=(r.tv.length?`<section class="xs"><h2>W telewizji <small>${r.tv.length} ${plural(r.tv.length,'emisja','emisje','emisji')} w najbliższych dniach</small></h2>${tvRowsHTML(r.tv,8)}</section>`:'')+
+    (r.kino.length?`<section class="xs"><h2>W kinach <small>Lublin</small></h2>${kinoRowsHTML(r.kino)}</section>`:'')+
+    (r.tv.length||r.kino.length?'<h2 class="xsh">W serwisach VOD</h2>':'');
+}
+async function detailElsewhere(d,type){
+  const box=$('#tvk');if(!box)return;
+  const names=[d.title||d.name,d.original_title||d.original_name].filter(Boolean).map(nrm);
+  const y=+(d.release_date||d.first_air_date||'').slice(0,4)||0;
+  const r=await findElsewhere((t,p)=>names.includes(nrm(t))&&(!y||!p.y||Math.abs(p.y-y)<=1||type==='tv'));
+  if(!r.tv.length&&!r.kino.length)return;
+  box.innerHTML=`<h2>W telewizji i w kinie</h2>${r.tv.length?`<h3 class="kdh">Telewizja</h3>${tvRowsHTML(r.tv,6)}`:''}${r.kino.length?`<h3 class="kdh">Kino (Lublin)</h3>${kinoRowsHTML(r.kino)}`:''}`;
+  box.hidden=false;
+}
+/* ================= IMDb ================= */
+const IMDBS={};
+async function imdbRating(id){
+  if(!id)return null;const sh=id.slice(-2);
+  if(!IMDBS[sh])IMDBS[sh]=fetch(TVDATA+'imdb/'+sh+'.json').then(r=>r.ok?r.json():{}).catch(()=>({}));
+  return (await IMDBS[sh])[id]||null;
+}
+const fmtVotes=n=>n>=1e6?(n/1e6).toFixed(1).replace('.',',')+' mln':n>=1000?Math.round(n/1000)+' tys.':String(n);
+/* ================= Przenoszenie ustawień ================= */
+function exportLink(){
+  const data={v:1,providers:S.providers,mon:S.mon,channels:S.channels,cinemas:KS.cins,watch:S.watch,seen:S.seen,region:S.region};
+  const b=btoa(unescape(encodeURIComponent(JSON.stringify(data)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+  return location.origin+location.pathname+'#import='+b;
+}
+function tryImport(){
+  const h=location.hash;if(!h.startsWith('#import='))return false;
+  try{
+    const b=h.slice(8).replace(/-/g,'+').replace(/_/g,'/');
+    const d=JSON.parse(decodeURIComponent(escape(atob(b+'==='.slice((b.length+3)%4)))));
+    if(Array.isArray(d.providers)){S.providers=d.providers;store.set('providers',S.providers)}
+    if(Array.isArray(d.mon)){S.mon=d.mon;store.set('mon',S.mon)}
+    if(d.channels===null||Array.isArray(d.channels)){S.channels=d.channels;store.set('channels',S.channels)}
+    if(d.cinemas===null||Array.isArray(d.cinemas)){KS.cins=d.cinemas;store.set('cinemas',KS.cins)}
+    if(d.region){S.region=d.region;store.set('region',S.region)}
+    const merge=(a,b)=>{const m=new Map(a.map(x=>[x.type+x.id,x]));(b||[]).forEach(x=>m.set(x.type+x.id,x));return [...m.values()]};
+    S.watch=merge(S.watch,d.watch);S.seen=merge(S.seen,d.seen);store.set('watch',S.watch);store.set('seen',S.seen);
+    setTimeout(()=>toast('Ustawienia i listy przeniesione'),600);
+  }catch(e){setTimeout(()=>toast('Nie udało się odczytać linku z ustawieniami'),600)}
+  history.replaceState(null,'',location.pathname+'#/');
+  return true;
+}
+
 /* ================= Ustawienia ================= */
 let pfilter='',installEvt=null;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e;if(current==='settings')renderSettings()});
@@ -1413,7 +1610,8 @@ function renderSettings(){
     <li>Wejdź w <a class="more" style="display:inline" href="https://www.themoviedb.org/settings/api" target="_blank" rel="noopener">Ustawienia → API</a> i złóż wniosek o klucz (typ: Developer, użytek osobisty).</li>
     <li>Skopiuj <b>„Token dostępu do odczytu API”</b> (długi) albo <b>„Klucz API”</b> (krótki) i wklej poniżej.</li></ol>
     <div class="inline"><input type="password" id="tok" placeholder="Wklej klucz lub token TMDB" value="${esc(S.token)}" autocomplete="off"><button class="cbtn" id="tokSave">Zapisz i sprawdź</button></div>
-    <div class="status" id="tokStatus"></div><p style="margin-top:8px;font-size:13px">Klucz zostaje tylko na tym urządzeniu.</p></section>
+    <div class="status" id="tokStatus"></div><p style="margin-top:8px;font-size:13px">${store.get('builtin',false)?'Teraz działa klucz wbudowany w aplikację – nic nie musisz wpisywać. Własny klucz możesz wkleić powyżej.':'Klucz zostaje tylko na tym urządzeniu.'}</p></section>
+   <section class="card2"><h2>Przenieś na inne urządzenie</h2><p>Na każdym urządzeniu Seans działa od razu, bez wpisywania klucza. Żeby przenieść też swoje serwisy, kanały, kina i listy, skopiuj link i otwórz go na drugim urządzeniu (wyślij go sobie np. mailem albo w komunikatorze).</p><button class="gbtn" data-export>${ic('arrow')}Kopiuj link z moimi ustawieniami</button><input type="text" id="exlink" readonly hidden style="margin-top:10px"></section>
    <section class="card2"><h2>Zainstaluj jako aplikację</h2>${standalone?'<p>Działasz już w zainstalowanej aplikacji.</p>':installEvt?'<p>Seans pojawi się na ekranie głównym i będzie działał w osobnym oknie.</p><button class="gbtn" id="install">Zainstaluj Seans</button>':ios?'<p>iPhone / iPad: w Safari stuknij <b>Udostępnij</b>, a potem <b>Do ekranu początkowego</b>.</p>':'<p>Chrome / Edge: menu przeglądarki → <b>Zainstaluj aplikację</b> (albo ikona instalacji w pasku adresu). Android: menu ⋮ → <b>Dodaj do ekranu głównego</b>.</p>'}</section>
    ${S.token&&PV.list.length?`
    <section class="card2"><h2>2. Kraj</h2><p>Dostępność w serwisach zależy od kraju.</p>
@@ -1438,6 +1636,9 @@ document.addEventListener('click',async e=>{
   const bell=t.closest('.bell');if(bell){e.stopPropagation();openNotif(bell);return}
   if(!t.closest('#notif'))closeNotif();
   if(t.closest('[data-close]')||t.id==='ov'||(t.closest('#ov.lb')&&t.tagName==='IMG')){closeOv();return}
+  if(t.closest('[data-newsseen]')){markNewsSeen();return}
+  const ntb=t.closest('[data-ntab]');if(ntb){newsTab=ntb.dataset.ntab;renderNews();return}
+  if(t.closest('[data-export]')){const link=exportLink();const inp=$('#exlink');if(inp){inp.value=link;inp.hidden=false;inp.select()}try{await navigator.clipboard.writeText(link);toast('Link skopiowany – otwórz go na drugim urządzeniu')}catch(err){toast('Skopiuj link z pola poniżej')}return}
   const kf=t.closest('[data-kf]');if(kf){if(!KINO.d)return;openKinoFilm(kf.dataset.kf);return}
   const ksn=t.closest('[data-kseans]');if(ksn){const f=KINO.d.films[ksn.dataset.kseans];toast('Szukam w bazie filmów…');kTmdb(f).then(m=>{if(!m){toast('Nie znalazłem tego filmu w bazie');return}closeOv();go('#/movie/'+m.id)}).catch(e=>toast(errMsg(e)));return}
   const kd=t.closest('[data-kday]');if(kd){KS.day=kd.dataset.kday;KS.genre='';drawKino();return}
@@ -1484,7 +1685,7 @@ document.addEventListener('click',async e=>{
   if(t.closest('#tokSave')){
     const val=$('#tok').value.trim();const st=$('#tokStatus');
     if(!val){st.className='status bad';st.textContent='Wklej klucz.';return}
-    S.token=val;store.set('token',val);resetData();
+    S.token=val;store.set('token',val);store.set('builtin',false);resetData();
     st.className='status';st.textContent='Sprawdzam…';
     try{await loadCatalog();BF.movie=newFilters();BF.tv=newFilters();renderSettings();const s2=$('#tokStatus');s2.className='status ok';s2.innerHTML=`Działa. ${PV.list.length} serwisów w kraju: ${esc(regName(S.region))}. Sprawdź poniżej swoje serwisy i <a class="more" style="display:inline" href="#/">przejdź do Odkrywaj →</a>`;computeNotifs()}
     catch(err){st.className='status bad';st.textContent=errMsg(err)}
@@ -1519,6 +1720,10 @@ function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeou
 /* ================= start ================= */
 async function boot(){
   updCount();
+  tryImport();
+  if(!S.token||store.get('builtin',false)){
+    try{const r=await fetch(TVDATA+'config.json',{cache:'no-cache'});if(r.ok){const c=await r.json();if(c.tmdb&&(!S.token||store.get('builtin',false))){S.token=c.tmdb;store.set('token',S.token);store.set('builtin',true)}}}catch(e){}
+  }
   if(!S.token){route();return}
   try{await loadCatalog();BF.movie=newFilters();BF.tv=newFilters()}catch(e){location.hash='#/ustawienia';route();const st=$('#tokStatus');if(st){st.className='status bad';st.textContent=errMsg(e)}return}
   route();
