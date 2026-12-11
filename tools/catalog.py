@@ -17,6 +17,9 @@ from concurrent.futures import ThreadPoolExecutor
 API = os.environ.get("TMDB_API", "https://api.themoviedb.org/3")
 PREV = os.environ.get("PREV_URL", "https://raw.githubusercontent.com/lewym90/seans/tv-data/")
 TOKEN = os.environ.get("TMDB_TOKEN", "").strip()
+if not TOKEN:
+    _kf = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tmdb.key")
+    if os.path.exists(_kf): TOKEN = open(_kf).read().strip()
 REGION = "PL"
 KEEP_DAYS = 30
 POPULAR = re.compile(r"^(netflix|amazon prime video|disney plus|disney\+|max|hbo max|apple tv\+?|apple tv plus|skyshowtime|"

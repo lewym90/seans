@@ -38,7 +38,7 @@ jobs:
         run: |
           python - <<'PY'
           import json, os
-          t = os.environ.get("TMDB_TOKEN", "").strip()
+          t = os.environ.get("TMDB_TOKEN", "").strip() or (open("tmdb.key").read().strip() if os.path.exists("tmdb.key") else "")
           if t:
               json.dump({"tmdb": t}, open("out/config.json", "w"))
           PY
