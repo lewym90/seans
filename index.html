@@ -582,7 +582,7 @@ select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,#9
 const IMG='https://image.tmdb.org/t/p/';
 const API='https://api.themoviedb.org/3';
 const LANG='pl-PL';
-const VERSION='1.7';
+const VERSION='1.8';
 const $=(s,r=document)=>r.querySelector(s);
 const $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1504,8 +1504,9 @@ async function renderNews(){
   const el=$('#v-nowosci');
   el.innerHTML=`<div class="vhead"><div><h1>Nowości</h1><p>Ładuję…</p></div></div><div class="grid">${skel(8)}</div>`;
   const d=await newsData(true);
-  if(!d){
-    el.innerHTML=`<div class="vhead"><div><h1>Nowości</h1><p>Śledzenie dodanych tytułów jeszcze nie działa – automat czeka na klucz TMDB w ustawieniach GitHuba. Do tego czasu pokazuję najświeższe premiery z ostatnich 30 dni, które są na twoich serwisach.</p></div></div><div class="grid" id="nfb">${skel(12)}</div>`;
+  if(!d||!(d.events||[]).length){
+    const msg=d?`Śledzę twoje serwisy od ${esc(new Date(d.baseline*1000).toLocaleString('pl-PL',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}))}. Pierwsze dodane tytuły pojawią się tu po kolejnych spisach (co ok. 4 godziny; serwisy aktualizują dane mniej więcej raz na dobę). Do tego czasu pokazuję najświeższe premiery z ostatnich 30 dni na twoich serwisach.`:'Śledzenie dodanych tytułów jeszcze nie działa. Do tego czasu pokazuję najświeższe premiery z ostatnich 30 dni, które są na twoich serwisach.';
+    el.innerHTML=`<div class="vhead"><div><h1>Nowości</h1><p>${msg}</p></div></div><div class="grid" id="nfb">${skel(12)}</div>`;
     try{const r=await discoverVerified('mix',{...newFilters(),sort:'pop',since:30},1,40,4);$('#nfb').innerHTML=r.items.map(x=>pcard(x)).join('')||'<div class="empty">Brak premier z ostatnich 30 dni na twoich serwisach.</div>';watchCards($('#nfb'))}catch(e){$('#nfb').innerHTML=`<div class="err">${esc(errMsg(e))}</div>`}
     return}
   refreshNewSet();
